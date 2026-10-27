@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به حساب کاربری</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <div class="logo">A</div>
+
+            <h1>خوش برگشتی!</h1>
+            <p class="subtitle">برای ورود، اطلاعات حسابت رو وارد کن.</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">نام کاربری</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="نام کاربری خود را وارد کن"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">رمز عبور</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="رمز عبور خود را وارد کن"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">ورود به حساب</button>
+            </form>
+
+            <p class="switch-page">
+                هنوز حساب نداری؟
+                <a href="/register/">ثبت‌نام کن</a>
+            </p>
+
+        </section>
+    </main>
+
+</body>
+</html>
