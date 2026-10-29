@@ -1,0 +1,94 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NOVA | فضای دیجیتال شما{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+
+    <style>
+        .site-header {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            background: #111111;
+            border-bottom: 1px solid #292929;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .site-logo {
+            color: #a78bfa;
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .site-nav a {
+            color: #eeeeee;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 10px 15px;
+            border-radius: 9px;
+            transition: 0.2s ease;
+        }
+
+        .site-nav a:hover {
+            color: #c4b5fd;
+            background: #24202e;
+        }
+
+        .site-nav .nav-register {
+            background: #8b5cf6;
+            color: #ffffff;
+        }
+
+        .site-nav .nav-register:hover {
+            background: #7c3aed;
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                flex-direction: column;
+                padding: 18px 5%;
+            }
+
+            .site-nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="/" class="site-logo">NOVA.</a>
+
+        <nav class="site-nav">
+            <a href="/">صفحه اصلی</a>
+            <a href="/login/">ورود به حساب</a>
+            <a href="/register/" class="nav-register">ایجاد حساب</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
