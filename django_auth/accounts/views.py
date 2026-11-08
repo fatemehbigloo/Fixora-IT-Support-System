@@ -11,7 +11,10 @@ from django.contrib.auth.hashers import make_password, check_password
 from django.core.mail import send_mail
 from django.conf import settings
 
-from .models import PendingRegistration
+from .models import PendingRegistration, PasswordReset
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+
 
 def login_view(request):
     if request.method == 'POST':
@@ -98,6 +101,105 @@ def register_view(request):
     return render(request, 'accounts/register.html')
 
 
+def forgot_password_view(request):
+    if request.method == 'POST':
+        email = request.POST.get('email', '').strip()
+
+        if not email:
+            messages.error(request, 'لطفاً ایمیل خود را وارد کن.')
+            return render(request, 'accounts/forgot_password.html')
+
+        user = User.objects.filter(email__iexact=email).first()
+
+        if user:
+            code = f"{secrets.randbelow(1000000):06d}"
+
+            PasswordReset.objects.filter(user=user).delete()
+
+            reset = PasswordReset.objects.create(
+                user=user,
+                verification_code=make_password(code)
+            )
+
+            try:
+                send_mail(
+                    'کد بازیابی رمز عبور NOVA',
+                    f'کد بازیابی شما: {code}\nاین کد تا ۱۰ دقیقه معتبر است.',
+                    settings.DEFAULT_FROM_EMAIL,
+                    [email],
+                    fail_silently=False
+                )
+
+                request.session['password_reset_user_id'] = user.id
+                request.session.pop('password_reset_verified', None)
+
+                return redirect('verify_password_reset')
+
+            except Exception:
+                reset.delete()
+
+        messages.success(
+            request,
+            'اگر حسابی با این ایمیل وجود داشته باشد، کد بازیابی برای آن ارسال می‌شود.'
+        )
+
+    return render(request, 'accounts/forgot_password.html')
+
+def verify_password_reset_view(request):
+    user_id = request.session.get('password_reset_user_id')
+
+    if not user_id:
+        messages.error(request, 'درخواست بازیابی معتبری پیدا نشد.')
+        return redirect('forgot_password')
+
+    reset = PasswordReset.objects.filter(user_id=user_id).first()
+
+    if not reset:
+        request.session.pop('password_reset_user_id', None)
+        messages.error(request, 'درخواست بازیابی پیدا نشد.')
+        return redirect('forgot_password')
+
+    # بررسی اعتبار ۱۰ دقیقه‌ای کد
+    if timezone.now() - reset.created_at > timedelta(minutes=10):
+        reset.delete()
+        request.session.pop('password_reset_user_id', None)
+        messages.error(request, 'کد بازیابی منقضی شده است.')
+        return redirect('forgot_password')
+
+    if request.method == 'POST':
+
+        if reset.attempts >= 5:
+            reset.delete()
+            request.session.pop('password_reset_user_id', None)
+            messages.error(request, 'تعداد تلاش‌های مجاز تمام شده است.')
+            return redirect('forgot_password')
+
+        code = request.POST.get('code', '').strip()
+
+        if code.isdigit() and len(code) == 6:
+            if check_password(code, reset.verification_code):
+
+                request.session['password_reset_verified'] = True
+
+                return redirect('reset_password')
+
+        reset.attempts += 1
+        reset.save(update_fields=['attempts'])
+
+        if reset.attempts >= 5:
+            reset.delete()
+            request.session.pop('password_reset_user_id', None)
+            messages.error(request, '۵ بار کد اشتباه وارد کردی. دوباره درخواست بده.')
+            return redirect('forgot_password')
+
+        remaining = 5 - reset.attempts
+
+        messages.error(
+            request,
+            f'کد بازیابی اشتباه است. {remaining} فرصت دیگر داری.'
+        )
+
+    return render(request, 'accounts/verify_password_reset.html')
 
 def verify_email_view(request):
     pending_id = request.session.get('pending_registration_id')
@@ -175,4 +277,71 @@ def home_view(request):
     return render(request, 'accounts/home.html')
 
 def index_view(request):
+
     return render(request, 'accounts/index.html')
+
+
+def reset_password_view(request):
+
+    user_id = request.session.get('password_reset_user_id')
+    verified = request.session.get('password_reset_verified')
+
+    if not user_id or not verified:
+        messages.error(request, 'ابتدا باید کد بازیابی را تأیید کنی.')
+        return redirect('forgot_password')
+
+    reset = PasswordReset.objects.filter(user_id=user_id).first()
+
+    if not reset:
+        request.session.pop('password_reset_user_id', None)
+        request.session.pop('password_reset_verified', None)
+        messages.error(request, 'درخواست بازیابی پیدا نشد.')
+        return redirect('forgot_password')
+
+    if timezone.now() - reset.created_at > timedelta(minutes=10):
+        reset.delete()
+        request.session.pop('password_reset_user_id', None)
+        request.session.pop('password_reset_verified', None)
+        messages.error(request, 'مهلت بازیابی رمز عبور تمام شده است.')
+        return redirect('forgot_password')
+
+    if request.method == 'POST':
+        password1 = request.POST.get('password1', '')
+        password2 = request.POST.get('password2', '')
+
+        if not password1 or not password2:
+            messages.error(request, 'هر دو فیلد رمز عبور را پر کن.')
+
+        elif password1 != password2:
+            messages.error(request, 'رمزهای عبور یکسان نیستند.')
+
+        else:
+            try:
+                validate_password(password1, user=reset.user)
+
+                user = reset.user
+                user.set_password(password1)
+                user.save()
+
+                reset.delete()
+
+                request.session.pop('password_reset_user_id', None)
+                request.session.pop('password_reset_verified', None)
+
+                messages.success(
+                    request,
+                    'رمز عبور با موفقیت تغییر کرد. اکنون وارد حساب شو.'
+                )
+
+                return redirect('login')
+
+            except ValidationError as error:
+                for message in error.messages:
+                    messages.error(request, message)
+
+    return render(request, 'accounts/reset_password.html')
+
+
+
+
+
