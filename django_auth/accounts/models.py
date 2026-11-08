@@ -1,3 +1,12 @@
 from django.db import models
 
-# Create your models here.
+
+class PendingRegistration(models.Model):
+    username = models.CharField(max_length=150, unique=True)
+    email = models.EmailField()
+    password = models.CharField(max_length=128)
+    verification_code = models.CharField(max_length=128)
+    created_at = models.DateTimeField(auto_now_add=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    def __str__(self):
+        return self.username
