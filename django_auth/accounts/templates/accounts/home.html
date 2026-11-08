@@ -1,42 +1,34 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صفحه اصلی</title>
+{% extends 'base.html' %}
 
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
-</head>
-<body>
-    
-    <header class="site-header">
-        <a href="/" class="site-logo">NOVA.</a>
+{% block title %}Fixora | پنل کاربری{% endblock %}
 
-        <nav class="site-nav">
-            <a href="/">صفحه اصلی</a>
-            <a href="/login/">ورود به حساب</a>
-            <a href="/register/" class="nav-register">ایجاد حساب</a>
-        </nav>
-    </header>
+{% block content %}
 
-    <main class="auth-container">
-        <section class="auth-card">
+<main class="auth-container">
 
-            <div class="logo">A</div>
+    <section class="auth-card">
 
-            <h1>خوش اومدی! 🎉</h1>
+        <div class="logo">F</div>
 
-            <p class="subtitle">
-                به حساب کاربری خودت خوش اومدی.
-                ورودت با موفقیت انجام شده!
-            </p>
+        <h1>خوش اومدی! 🎉</h1>
 
-            <a href="/login/">بازگشت به صفحه ورود</a>
+        <p class="subtitle">
+            به پنل کاربری Fixora خوش اومدی.
+            ورودت با موفقیت انجام شده است.
+        </p>
 
-        </section>
-    </main>
+        <p>
+            از اینجا می‌تونی درخواست‌های پشتیبانی فناوری اطلاعات
+            خودت رو مدیریت و پیگیری کنی.
+        </p>
 
-</body>
-</html>
+        <a href="/" class="switch-page">
+            بازگشت به صفحه اصلی
+        </a>
+
+    </section>
+
+</main>
+
+{% endblock %}

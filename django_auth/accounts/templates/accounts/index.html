@@ -1,220 +1,66 @@
 
-{% load static %}
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صفحه اصلی | Nova</title>
-    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
-    <style>
-        .home-page {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+{% extends 'base.html' %}
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 8%;
-            gap: 20px;
-        }
+{% block title %}Fixora | مدیریت هوشمند درخواست‌های پشتیبانی{% endblock %}
 
-        .brand {
-            color: #ffffff;
-            font-size: 25px;
-            font-weight: 800;
-            text-decoration: none;
-        }
+{% block content %}
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+<section class="hero">
 
-        .nav-links a {
-            text-decoration: none;
-            color: #eeeeee;
-            padding: 11px 18px;
-            border-radius: 10px;
-        }
+    <div class="hero-badge">
+        سامانه مدیریت درخواست‌های پشتیبانی فناوری اطلاعات
+    </div>
 
-        .nav-links .primary {
-            background: #8b5cf6;
-            color: white;
-        }
+    <h1>
+        پشتیبانی آسان‌تر،
+        <br>
+        <span>مدیریت هوشمندتر</span>
+    </h1>
 
-        .hero {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 60px 24px 100px;
-        }
+    <p>
+        با Fixora درخواست‌های پشتیبانی فناوری اطلاعات خود را
+        ثبت، پیگیری و مدیریت کنید.
+        تجربه‌ای ساده، سریع و منظم برای دریافت خدمات پشتیبانی.
+    </p>
 
-        .hero-badge {
-            color: #c4b5fd;
-            background: #21183b;
-            border: 1px solid #4c357b;
-            padding: 9px 18px;
-            border-radius: 30px;
-            margin-bottom: 25px;
-        }
+    <div class="hero-buttons">
+        <a href="/register/" class="primary">
+            ثبت درخواست و ایجاد حساب
+        </a>
 
-        .hero h1 {
-            color: #ffffff;
-            font-size: clamp(35px, 6vw, 65px);
-            line-height: 1.5;
-            margin: 0 0 20px;
-        }
+        <a href="/login/" class="secondary">
+            ورود به حساب کاربری
+        </a>
+    </div>
 
-        .hero h1 span {
-            color: #a78bfa;
-        }
+    <section class="features">
 
-        .hero p {
-            color: #b8b8c8;
-            max-width: 600px;
-            line-height: 2.2;
-            font-size: 17px;
-            margin-bottom: 32px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .hero-buttons a {
-            text-decoration: none;
-            padding: 14px 25px;
-            border-radius: 12px;
-            font-weight: bold;
-        }
-
-        .hero-buttons .primary {
-            background: #8b5cf6;
-            color: white;
-        }
-
-        .hero-buttons .secondary {
-            border: 1px solid #454052;
-            color: white;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-            width: min(900px, 100%);
-            margin-top: 65px;
-        }
-
-        .feature {
-            background: #17171f;
-            border: 1px solid #2d2b39;
-            padding: 25px 18px;
-            border-radius: 18px;
-        }
-
-        .feature .icon {
-            font-size: 28px;
-        }
-
-        .feature h3 {
-            color: white;
-            margin-bottom: 10px;
-        }
-
-        .feature p {
-            font-size: 14px;
-            margin: 0;
-        }
-
-        .site-footer {
-            text-align: center;
-            color: #888895;
-            padding: 25px;
-            border-top: 1px solid #272631;
-        }
-
-        @media (max-width: 650px) {
-            .navbar {
-                flex-direction: column;
-            }
-
-            .features {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-<div class="home-page">
-
-    
-    <header class="site-header">
-        <a href="/" class="site-logo">NOVA.</a>
-
-        <nav class="site-nav">
-            <a href="/">صفحه اصلی</a>
-            <a href="/login/">ورود به حساب</a>
-            <a href="/register/" class="nav-register">ایجاد حساب</a>
-        </nav>
-    </header>
-
-
-    <main class="hero">
-        <div class="hero-badge">به فضای دیجیتال خودت خوش اومدی</div>
-
-        <h1>
-            شروعی تازه برای<br>
-            <span>تجربه‌ای متفاوت</span>
-        </h1>
-
-        <p>
-            حساب کاربری خودت رو بساز، وارد فضای شخصی‌ات شو
-            و تجربه‌ای ساده، سریع و امن از کار با وب‌سایت داشته باش.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="/login/" class="primary">ورود به حساب ←</a>
-            <a href="/register/" class="secondary">ایجاد حساب جدید</a>
+        <div class="feature">
+            <div class="icon">🎫</div>
+            <h3>ثبت درخواست</h3>
+            <p>
+                ثبت آسان مشکلات و درخواست‌های پشتیبانی فناوری اطلاعات.
+            </p>
         </div>
 
-        <section class="features">
-            <div class="feature">
-                <div class="icon">🔐</div>
-                <h3>ورود امن</h3>
-                <p>دسترسی به حساب شخصی با سیستم احراز هویت.</p>
-            </div>
+        <div class="feature">
+            <div class="icon">🔍</div>
+            <h3>پیگیری درخواست</h3>
+            <p>
+                مشاهده وضعیت درخواست‌ها و اطلاع از روند رسیدگی به آن‌ها.
+            </p>
+        </div>
 
-            <div class="feature">
-                <div class="icon">⚡</div>
-                <h3>سریع و ساده</h3>
-                <p>رابط کاربری ساده و تجربه‌ای روان.</p>
-            </div>
+        <div class="feature">
+            <div class="icon">⚙️</div>
+            <h3>مدیریت پشتیبانی</h3>
+            <p>
+                سازمان‌دهی درخواست‌ها و بهبود فرایند ارائه خدمات پشتیبانی.
+            </p>
+        </div>
 
-            <div class="feature">
-                <div class="icon">👤</div>
-                <h3>حساب شخصی</h3>
-                <p>ثبت‌نام و دسترسی به فضای مخصوص کاربران.</p>
-            </div>
-        </section>
-    </main>
+    </section>
 
-    <footer class="site-footer">
-        © 2026 Nova — تمامی حقوق محفوظ است.
-    </footer>
+</section>
 
-</div>
-</body>
-</html>
+{% endblock %}

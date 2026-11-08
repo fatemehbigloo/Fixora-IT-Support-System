@@ -74,13 +74,30 @@ def register_view(request):
             )
 
             try:
+
                 send_mail(
-                    'کد تأیید ثبت‌نام NOVA',
-                    f'کد تأیید شما: {code}\nاین کد تا ۱۰ دقیقه معتبر است.',
+                    'Fixora | کد تأیید ثبت‌نام',
+
+                    f'''سلام،
+
+                از اینکه Fixora را برای مدیریت درخواست‌های پشتیبانی انتخاب کرده‌اید، سپاسگزاریم.
+
+                برای تکمیل ثبت‌نام و تأیید آدرس ایمیل خود، کد زیر را وارد کنید:
+
+                {code}
+
+                این کد تا ۱۰ دقیقه معتبر است.
+
+                اگر شما درخواست ثبت‌نام نداده‌اید، این ایمیل را نادیده بگیرید و کد را در اختیار دیگران قرار ندهید.
+
+                با احترام،
+                تیم پشتیبانی Fixora''',
+
                     settings.DEFAULT_FROM_EMAIL,
                     [email],
                     fail_silently=False
                 )
+
 
                 request.session['pending_registration_id'] = pending.id
 
@@ -122,13 +139,30 @@ def forgot_password_view(request):
             )
 
             try:
+
                 send_mail(
-                    'کد بازیابی رمز عبور NOVA',
-                    f'کد بازیابی شما: {code}\nاین کد تا ۱۰ دقیقه معتبر است.',
+                    'Fixora | کد تأیید بازیابی رمز عبور',
+
+                    f'''سلام،
+
+                درخواست بازیابی رمز عبور حساب کاربری شما در Fixora ثبت شده است.
+
+                کد تأیید شما:
+
+                {code}
+
+                این کد تا ۱۰ دقیقه معتبر است.
+
+                اگر شما درخواست بازیابی رمز عبور نداده‌اید، این ایمیل را نادیده بگیرید و کد را در اختیار دیگران قرار ندهید.
+
+                با احترام،
+                تیم پشتیبانی Fixora''',
+
                     settings.DEFAULT_FROM_EMAIL,
                     [email],
                     fail_silently=False
                 )
+
 
                 request.session['password_reset_user_id'] = user.id
                 request.session.pop('password_reset_verified', None)

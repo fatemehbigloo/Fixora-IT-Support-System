@@ -1,86 +1,72 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ورود به حساب کاربری</title>
+{% extends 'base.html' %}
 
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
-</head>
-<body>
-    
-    <header class="site-header">
-        <a href="/" class="site-logo">NOVA.</a>
+{% block title %}
+Fixora | ورود به حساب کاربری
+{% endblock %}
 
-        <nav class="site-nav">
-            <a href="/">صفحه اصلی</a>
-            <a href="/login/">ورود به حساب</a>
-            <a href="/register/" class="nav-register">ایجاد حساب</a>
-        </nav>
-    </header>
-        
-    <main class="auth-container">
-        <section class="auth-card">
+{% block content %}
 
-            <div class="logo">A</div>
+<main class="auth-container">
+    <section class="auth-card">
 
-                        
-            <h1>خوش برگشتی!</h1>
-            <p class="subtitle">برای ورود، اطلاعات حسابت رو وارد کن.</p>
+        <div class="logo">F</div>
 
-            {% if messages %}
-                <div class="messages">
-                    {% for message in messages %}
-                        <p class="{{ message.tags }}">{{ message }}</p>
-                    {% endfor %}
-                </div>
-            {% endif %}
+        <h1>خوش برگشتی!</h1>
+        <p class="subtitle">
+            برای ورود به Fixora، اطلاعات حسابت رو وارد کن.
+        </p>
 
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
 
-            <form method="post">
-                {% csrf_token %}
+        <form method="post">
+            {% csrf_token %}
 
-                <div class="form-group">
-                    <label for="username">نام کاربری</label>
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="نام کاربری خود را وارد کن"
-                        autocomplete="username"
-                        required
-                    >
-                </div>
+            <div class="form-group">
+                <label for="username">نام کاربری</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="نام کاربری خود را وارد کن"
+                    autocomplete="username"
+                    required
+                >
+            </div>
 
-                <div class="form-group">
-                    <label for="password">رمز عبور</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="رمز عبور خود را وارد کن"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
+            <div class="form-group">
+                <label for="password">رمز عبور</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="رمز عبور خود را وارد کن"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
 
-                <button type="submit">ورود به حساب</button>
-                <p>
-                    <a href="{% url 'forgot_password' %}">
+            <button type="submit">ورود به حساب</button>
+
+            <p>
+                <a href="{% url 'forgot_password' %}">
                     رمز عبور خود را فراموش کرده‌اید؟
-                    </a>
-                </p>
-            </form>
-
-            <p class="switch-page">
-                هنوز حساب نداری؟
-                <a href="/register/">ثبت‌نام کن</a>
+                </a>
             </p>
+        </form>
 
-        </section>
-    </main>
+        <p class="switch-page">
+            هنوز حساب نداری؟
+            <a href="/register/">ثبت‌نام کن</a>
+        </p>
 
-</body>
-</html>
+    </section>
+</main>
+
+{% endblock %}

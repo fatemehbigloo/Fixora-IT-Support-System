@@ -2,8 +2,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 /* =========================
-   تنظیمات عمومی
+   1. تنظیمات عمومی
 ========================= */
+
+:root {
+    --primary: #20b8aa;
+    --primary-hover: #15998e;
+    --background: #101827;
+    --surface: #172334;
+    --surface-light: #1d2b3e;
+    --border: #2b3b50;
+    --text: #f1f5f9;
+    --text-muted: #a5b3c4;
+    --white: #fff;
+}
 
 * {
     margin: 0;
@@ -13,72 +25,140 @@
 
 body {
     font-family: 'Vazirmatn', Tahoma, sans-serif;
-    background: #101114;
-    color: #f5f5f5;
+    background: var(--background);
+    color: var(--text);
     min-height: 100vh;
 }
 
+a {
+    text-decoration: none;
+}
+
 /* =========================
-   فرم ورود و ثبت‌نام
+   2. هدر سایت
+========================= */
+
+.site-header {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    background: #111e30;
+    border-bottom: 1px solid var(--border);
+}
+
+.site-logo {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: color 0.2s ease;
+}
+
+.site-logo:hover {
+    color: #5ee3d5;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.site-nav a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.site-nav a:hover {
+    color: var(--primary);
+    background: var(--surface-light);
+}
+
+.site-nav .nav-register {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.site-nav .nav-register:hover {
+    background: var(--primary-hover);
+    color: var(--white);
+}
+
+/* =========================
+   3. فرم ورود و ثبت‌نام
 ========================= */
 
 .auth-container {
-    min-height: 100vh;
+    min-height: calc(100vh - 85px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 40px 24px;
     background:
         radial-gradient(
             circle at top right,
-            rgba(132, 91, 255, 0.15),
+            rgba(32, 184, 170, 0.12),
             transparent 35%
         ),
         radial-gradient(
             circle at bottom left,
-            rgba(61, 139, 255, 0.10),
+            rgba(59, 130, 246, 0.08),
             transparent 35%
         ),
-        #101114;
+        var(--background);
 }
 
 .auth-card {
     width: 100%;
-    max-width: 420px;
-    padding: 38px;
-    background: rgba(27, 28, 34, 0.94);
-    border: 1px solid #34353e;
+    max-width: 440px;
+    padding: 40px;
+    background: rgba(23, 35, 52, 0.96);
+    border: 1px solid var(--border);
     border-radius: 22px;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
 }
 
 .logo {
-    width: 58px;
-    height: 58px;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 24px;
     border-radius: 18px;
-    background: linear-gradient(135deg, #a78bfa, #6d5dfc);
-    color: #fff;
-    font-size: 28px;
+    background: linear-gradient(135deg, #20b8aa, #087f78);
+    color: var(--white);
+    font-size: 30px;
     font-weight: 800;
+    box-shadow: 0 8px 25px rgba(32, 184, 170, 0.2);
 }
 
 h1 {
     text-align: center;
     font-size: 26px;
     margin-bottom: 10px;
+    color: var(--white);
 }
 
 .subtitle {
     text-align: center;
-    color: #a5a6b2;
+    color: var(--text-muted);
     font-size: 14px;
     line-height: 1.9;
     margin-bottom: 30px;
 }
+
+/* =========================
+   4. ورودی‌های فرم
+========================= */
 
 .form-group {
     margin-bottom: 20px;
@@ -88,30 +168,35 @@ label {
     display: block;
     margin-bottom: 9px;
     font-size: 14px;
-    color: #dedee5;
+    font-weight: 500;
+    color: #dce5ef;
 }
 
 input {
     width: 100%;
     padding: 14px;
-    border: 1px solid #3b3c47;
+    border: 1px solid var(--border);
     border-radius: 11px;
     outline: none;
-    background: #17181e;
-    color: #fff;
-    font: inherit;
+    background: #111e30;
+    color: var(--white);
+    font-family: inherit;
     font-size: 13px;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input::placeholder {
-    color: #777986;
+    color: #75859a;
 }
 
 input:focus {
-    border-color: #9180ff;
-    box-shadow: 0 0 0 3px rgba(145, 128, 255, 0.13);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(32, 184, 170, 0.13);
 }
+
+/* =========================
+   5. دکمه‌ها
+========================= */
 
 button {
     width: 100%;
@@ -119,30 +204,52 @@ button {
     padding: 14px;
     border: none;
     border-radius: 11px;
-    background: linear-gradient(135deg, #a78bfa, #7563ff);
-    color: #fff;
-    font: inherit;
+    background: linear-gradient(135deg, #20b8aa, #128f85);
+    color: var(--white);
+    font-family: inherit;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s, opacity 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 button:hover {
     transform: translateY(-2px);
-    opacity: 0.92;
+    box-shadow: 0 8px 20px rgba(32, 184, 170, 0.2);
+    background: linear-gradient(135deg, #27c8b8, #15998e);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   6. لینک‌های فرم
+========================= */
+
+.auth-card form > p {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-card form > p a {
+    color: var(--primary);
+}
+
+.auth-card form > p a:hover {
+    text-decoration: underline;
 }
 
 .switch-page {
     margin-top: 25px;
     text-align: center;
-    color: #a5a6b2;
+    color: var(--text-muted);
     font-size: 13px;
 }
 
 .switch-page a {
-    color: #b3a5ff;
-    text-decoration: none;
+    color: var(--primary);
     font-weight: 600;
 }
 
@@ -151,7 +258,7 @@ button:hover {
 }
 
 /* =========================
-   پیام‌های خطا و موفقیت
+   7. پیام‌های خطا و موفقیت
 ========================= */
 
 .messages {
@@ -163,6 +270,7 @@ button:hover {
     border-radius: 10px;
     font-size: 13px;
     line-height: 1.8;
+    margin-bottom: 8px;
 }
 
 .messages .error {
@@ -178,69 +286,7 @@ button:hover {
 }
 
 /* =========================
-   هدر سایت
-========================= */
-
-.site-header {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    background: #111111;
-    border-bottom: 1px solid #292929;
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
-}
-
-.site-logo {
-    color: #a78bfa;
-    font-size: 26px;
-    font-weight: 800;
-    text-decoration: none;
-    letter-spacing: 1px;
-}
-
-.site-logo:hover {
-    color: #c4b5fd;
-}
-
-.site-nav {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.site-nav a {
-    color: #eeeeee;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 10px 15px;
-    border-radius: 9px;
-    transition: background 0.2s, color 0.2s;
-}
-
-.site-nav a:hover {
-    color: #c4b5fd;
-    background: #24202e;
-    text-decoration: none;
-}
-
-.site-nav .nav-register {
-    background: #8b5cf6;
-    color: #ffffff;
-}
-
-.site-nav .nav-register:hover {
-    background: #7c3aed;
-    color: #ffffff;
-}
-
-/* =========================
-   صفحه اصلی
+   8. صفحه اصلی
 ========================= */
 
 .hero {
@@ -254,18 +300,18 @@ button:hover {
 }
 
 .hero h1 {
-    color: #ffffff;
+    color: var(--white);
     font-size: clamp(35px, 6vw, 65px);
     line-height: 1.5;
     margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: #a78bfa;
+    color: var(--primary);
 }
 
 .hero p {
-    color: #b8b8c8;
+    color: var(--text-muted);
     max-width: 600px;
     line-height: 2.2;
     font-size: 17px;
@@ -280,38 +326,36 @@ button:hover {
 }
 
 .hero-buttons a {
-    text-decoration: none;
     padding: 14px 25px;
     border-radius: 12px;
     font-weight: 700;
-    transition: background 0.2s, transform 0.2s;
+    transition: 0.2s ease;
 }
 
 .hero-buttons a:hover {
-    text-decoration: none;
     transform: translateY(-2px);
 }
 
 .hero-buttons .primary {
-    background: #8b5cf6;
-    color: #ffffff;
+    background: var(--primary);
+    color: var(--white);
 }
 
 .hero-buttons .primary:hover {
-    background: #7c3aed;
+    background: var(--primary-hover);
 }
 
 .hero-buttons .secondary {
-    border: 1px solid #454052;
-    color: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--white);
 }
 
 .hero-buttons .secondary:hover {
-    background: #24202e;
+    background: var(--surface-light);
 }
 
 /* =========================
-   کارت‌های امکانات
+   9. کارت‌های امکانات
 ========================= */
 
 .features {
@@ -323,10 +367,16 @@ button:hover {
 }
 
 .feature {
-    background: #17171f;
-    border: 1px solid #2d2b39;
+    background: var(--surface);
+    border: 1px solid var(--border);
     padding: 25px 18px;
     border-radius: 18px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
 }
 
 .feature .icon {
@@ -334,33 +384,36 @@ button:hover {
 }
 
 .feature h3 {
-    color: #ffffff;
+    color: var(--white);
     margin: 12px 0;
 }
 
 .feature p {
+    color: var(--text-muted);
     font-size: 14px;
     line-height: 1.9;
     margin: 0;
 }
 
 /* =========================
-   فوتر سایت
+   10. فوتر سایت
 ========================= */
 
 .site-footer {
     text-align: center;
-    color: #888895;
+    color: var(--text-muted);
     padding: 25px;
-    border-top: 1px solid #272631;
+    border-top: 1px solid var(--border);
     font-size: 13px;
+    background: #111e30;
 }
 
 /* =========================
-   نمایش در موبایل
+   11. نمایش در موبایل
 ========================= */
 
 @media (max-width: 600px) {
+
     .site-header {
         flex-direction: column;
         padding: 18px 5%;
@@ -392,6 +445,7 @@ button:hover {
 }
 
 @media (max-width: 480px) {
+
     .auth-card {
         padding: 28px 22px;
     }
@@ -408,5 +462,66 @@ button:hover {
     .hero-buttons a {
         width: 100%;
         text-align: center;
+    }
+}
+
+
+/* Footer */
+
+.site-footer {
+    background: #111e30;
+    border-top: 1px solid #2b3b50;
+    padding: 35px 8% 15px;
+    color: #a5b3c4;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #a5b3c4;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #20b8aa;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 25px auto 0;
+    padding-top: 15px;
+    border-top: 1px solid #2b3b50;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-links {
+        gap: 15px;
     }
 }

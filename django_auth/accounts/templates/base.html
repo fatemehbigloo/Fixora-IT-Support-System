@@ -5,78 +5,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}NOVA | فضای دیجیتال شما{% endblock %}</title>
+
+    <meta name="description" content="Fixora - سامانه مدیریت درخواست‌های پشتیبانی فناوری اطلاعات">
+
+    <title>{% block title %}Fixora | سامانه پشتیبانی فناوری اطلاعات{% endblock %}</title>
+
     <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
-
-    <style>
-        .site-header {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-            background: #111111;
-            border-bottom: 1px solid #292929;
-            font-family: 'Vazirmatn', sans-serif;
-        }
-
-        .site-logo {
-            color: #a78bfa;
-            font-size: 26px;
-            font-weight: 800;
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .site-nav {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .site-nav a {
-            color: #eeeeee;
-            text-decoration: none;
-            font-size: 14px;
-            padding: 10px 15px;
-            border-radius: 9px;
-            transition: 0.2s ease;
-        }
-
-        .site-nav a:hover {
-            color: #c4b5fd;
-            background: #24202e;
-        }
-
-        .site-nav .nav-register {
-            background: #8b5cf6;
-            color: #ffffff;
-        }
-
-        .site-nav .nav-register:hover {
-            background: #7c3aed;
-            color: #ffffff;
-        }
-
-        @media (max-width: 600px) {
-            .site-header {
-                flex-direction: column;
-                padding: 18px 5%;
-            }
-
-            .site-nav {
-                justify-content: center;
-            }
-        }
-    </style>
 </head>
+
 <body>
 
     <header class="site-header">
-        <a href="/" class="site-logo">NOVA.</a>
+        <a href="/" class="site-logo">Fixora.</a>
 
         <nav class="site-nav">
             <a href="/">صفحه اصلی</a>
@@ -89,6 +29,25 @@
         {% block content %}
         {% endblock %}
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="/" class="site-logo">Fixora.</a>
+                <p>سامانه مدیریت درخواست‌های پشتیبانی فناوری اطلاعات</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="/">صفحه اصلی</a>
+                <a href="/login/">ورود</a>
+                <a href="/register/">ثبت‌نام</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>تمامی حقوق محفوظ است. © 2026 Fixora</p>
+        </div>
+    </footer>
 
 </body>
 </html>
