@@ -3,6 +3,8 @@ import secrets
 from datetime import timedelta
 
 from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from .models import PendingRegistration, PasswordReset, Profile
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import login, authenticate
@@ -11,10 +13,12 @@ from django.contrib.auth.hashers import make_password, check_password
 from django.core.mail import send_mail
 from django.conf import settings
 
-from .models import PendingRegistration, PasswordReset
+from .models import PendingRegistration, PasswordReset, Profile
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import logout
+from django.views.decorators.http import require_POST
 
 def login_view(request):
     if request.method == 'POST':
@@ -29,11 +33,27 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
+
+            profile = getattr(user, 'profile', None)
+
+            if profile:
+                if profile.role == 'user':
+                    return redirect('user_dashboard')
+
+                elif profile.role == 'support':
+                    return redirect('support_dashboard')
+
+                elif profile.role == 'admin':
+                    return redirect('admin_dashboard')
+
             return redirect('home')
 
         messages.error(request, 'نام کاربری یا رمز عبور اشتباه است.')
 
     return render(request, 'accounts/login.html')
+
+
+
 
 
 def register_view(request):
@@ -278,6 +298,8 @@ def verify_email_view(request):
 
                 user.password = pending.password
                 user.save()
+                Profile.objects.create(user=user, role='user')
+
 
                 pending.delete()
                 request.session.pop('pending_registration_id', None)
@@ -377,5 +399,44 @@ def reset_password_view(request):
 
 
 
+@login_required
+def user_dashboard_view(request):
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'user':
+        messages.error(request, 'شما به این پنل دسترسی ندارید.')
+        return redirect('home')
+
+    return render(request, 'accounts/user_dashboard.html')
 
 
+@login_required
+def support_dashboard_view(request):
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'support':
+        messages.error(request, 'شما به این پنل دسترسی ندارید.')
+        return redirect('home')
+
+    return render(request, 'accounts/support_dashboard.html')
+
+
+@login_required
+def admin_dashboard_view(request):
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'admin':
+        messages.error(request, 'شما به این پنل دسترسی ندارید.')
+        return redirect('home')
+
+    return render(request, 'accounts/admin_dashboard.html')
+
+@login_required
+def profile_view(request):
+    return render(request, 'accounts/profile.html')
+
+@require_POST
+def logout_view(request):
+    logout(request)
+    messages.success(request, 'با موفقیت از حساب خود خارج شدید.')
+    return redirect('index')

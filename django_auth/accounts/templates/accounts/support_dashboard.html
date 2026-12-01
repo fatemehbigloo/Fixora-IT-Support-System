@@ -1,0 +1,24 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}پنل کارشناس | Fixora{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <h1>پنل کارشناس پشتیبانی</h1>
+
+    <p>خوش آمدی {{ request.user.username }}</p>
+
+    <p>
+        از این بخش می‌تونی درخواست‌های پشتیبانی کاربران رو مدیریت و بررسی کنی.
+    </p>
+
+    <div class="dashboard-actions">
+        <a href="#">درخواست‌های جدید</a>
+        <a href="#">درخواست‌های در حال بررسی</a>
+        <a href="#">درخواست‌های پاسخ داده شده</a>
+    </div>
+
+</div>
+{% endblock %}

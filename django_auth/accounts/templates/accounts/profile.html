@@ -1,0 +1,43 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}پروفایل من | Fixora{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <h1>پروفایل کاربری</h1>
+        <p>اطلاعات حساب کاربری شما</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-item">
+            <span>نام کاربری</span>
+            <strong>{{ request.user.username }}</strong>
+        </div>
+
+        <div class="profile-item">
+            <span>آدرس ایمیل</span>
+            <strong>{{ request.user.email }}</strong>
+        </div>
+
+        <div class="profile-item">
+            <span>نوع حساب</span>
+            <strong>{{ request.user.profile.get_role_display }}</strong>
+        </div>
+
+        <div class="profile-item">
+            <span>تاریخ عضویت</span>
+            <strong>{{ request.user.date_joined|date:"Y/m/d" }}</strong>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

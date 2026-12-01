@@ -10,7 +10,7 @@
 
     <title>{% block title %}Fixora | سامانه پشتیبانی فناوری اطلاعات{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=2">
 </head>
 
 <body>
@@ -18,11 +18,33 @@
     <header class="site-header">
         <a href="/" class="site-logo">Fixora.</a>
 
-        <nav class="site-nav">
+        <!-- <nav class="site-nav">
             <a href="/">صفحه اصلی</a>
             <a href="/login/">ورود به حساب</a>
             <a href="/register/" class="nav-register">ایجاد حساب</a>
+        </nav> -->
+
+
+        <nav class="site-nav">
+            <a href="/">صفحه اصلی</a>
+
+            {% if request.user.is_authenticated %}
+
+                <a href="{% url 'profile' %}">پروفایل من</a>
+
+                <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">خروج از حساب</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">ورود به حساب</a>
+                <a href="{% url 'register' %}" class="nav-register">ایجاد حساب</a>
+
+            {% endif %}
         </nav>
+
     </header>
 
     <main>

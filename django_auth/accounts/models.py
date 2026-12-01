@@ -25,3 +25,27 @@ class PasswordReset(models.Model):
 
     def __str__(self):
         return f"Password reset: {self.user.username}"
+
+
+
+class Profile(models.Model):
+
+    ROLE_CHOICES = [
+        ('user', 'کاربر عادی'),
+        ('support', 'کارشناس پشتیبانی'),
+        ('admin', 'مدیر سیستم'),
+    ]
+
+    user = models.OneToOneField(
+        'auth.User',
+        on_delete=models.CASCADE
+    )
+
+    role = models.CharField(
+        max_length=10,
+        choices=ROLE_CHOICES,
+        default='user'
+    )
+
+    def __str__(self):
+        return f"{self.user.username} - {self.get_role_display()}"

@@ -1,0 +1,24 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}پنل مدیریت | Fixora{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <h1>پنل مدیریت Fixora</h1>
+
+    <p>خوش آمدی مدیر {{ request.user.username }}</p>
+
+    <p>
+        از این بخش می‌تونی عملکرد سامانه و کاربران رو مدیریت کنی.
+    </p>
+
+    <div class="dashboard-actions">
+        <a href="/admin/">مدیریت کاربران و کارشناسان</a>
+        <a href="#">مدیریت درخواست‌ها</a>
+        <a href="#">مشاهده گزارش‌ها</a>
+    </div>
+
+</div>
+{% endblock %}

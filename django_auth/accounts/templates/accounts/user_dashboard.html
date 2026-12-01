@@ -1,0 +1,24 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}پنل کاربری | Fixora{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <h1>پنل کاربری Fixora</h1>
+
+    <p>خوش آمدی {{ request.user.username }}</p>
+
+    <p>
+        از این بخش می‌تونی درخواست‌های پشتیبانی خودت رو مدیریت کنی.
+    </p>
+
+    <div class="dashboard-actions">
+        <a href="#">ثبت درخواست جدید</a>
+        <a href="#">درخواست‌های من</a>
+        <a href="#">اطلاعات حساب کاربری</a>
+    </div>
+
+</div>
+{% endblock %}
