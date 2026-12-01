@@ -10,7 +10,7 @@
 
     <title>{% block title %}Fixora | سامانه پشتیبانی فناوری اطلاعات{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=3">
 </head>
 
 <body>
@@ -30,7 +30,7 @@
 
             {% if request.user.is_authenticated %}
 
-                <a href="{% url 'profile' %}">پروفایل من</a>
+                <a href="{% url 'profile' %}" class="nav-profile">پروفایل من</a>
 
                 <form method="POST" action="{% url 'logout' %}" class="logout-form">
                     {% csrf_token %}
