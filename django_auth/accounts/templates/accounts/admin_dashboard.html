@@ -4,24 +4,48 @@
 {% block title %}پنل مدیریت | Fixora{% endblock %}
 
 {% block content %}
-<div class="dashboard-container">
+<div class="admin-dashboard">
 
-    <h1>پنل مدیریت Fixora</h1>
+    <div class="admin-welcome">
+        <div class="welcome-content">
+            <span class="welcome-label">پنل مدیریت</span>
+            <h1>خوش آمدی، {{ request.user.username }}</h1>
+            <p>
+                از اینجا می‌تونی کاربران، درخواست‌های پشتیبانی
+                و عملکرد کلی سامانه Fixora رو مدیریت کنی.
+            </p>
+        </div>
 
-    <p>خوش آمدی مدیر {{ request.user.username }}</p>
+        <div class="welcome-icon">⚙</div>
+    </div>
 
-    <p>
-        از این بخش می‌تونی عملکرد سامانه و کاربران رو مدیریت کنی.
-    </p>
+    <div class="admin-section-heading">
+        <h2>مدیریت سامانه</h2>
+        <p>بخش موردنظرت رو برای ادامه انتخاب کن.</p>
+    </div>
 
-    <div class="dashboard-actions">
-        <a href="{% url 'manage_users' %}">
-            مدیریت کاربران و کارشناسان
+    <div class="admin-dashboard-cards">
+
+        <a href="{% url 'manage_users' %}" class="admin-card">
+            <div class="admin-card-icon">👥</div>
+            <div class="admin-card-content">
+                <h3>مدیریت کاربران و کارشناسان</h3>
+                <p>مشاهده، مدیریت و تغییر نقش حساب‌های کاربری</p>
+            </div>
+            <span class="admin-card-arrow">←</span>
         </a>
-        <a href="{% url 'support_dashboard' %}">
-        مشاهده همه درخواست‌ها
+
+        
+
+        <a href="{% url 'reports' %}" class="admin-card">
+            <div class="admin-card-icon">📊</div>
+            <div class="admin-card-content">
+                <h3>گزارش‌ها و آمار</h3>
+                <p>بررسی آمار کاربران و وضعیت درخواست‌ها</p>
+            </div>
+            <span class="admin-card-arrow">←</span>
         </a>
-        <a href="{% url 'reports' %}">مشاهده گزارش‌ها</a>
+
     </div>
 
 </div>

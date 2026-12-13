@@ -1214,3 +1214,203 @@ main {
     display: inline-block;
     margin-top: 10px;
 }
+
+
+/* ==========================
+   Admin Dashboard - Fixora
+========================== */
+
+.admin-dashboard {
+    width: 100%;
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+/* بخش خوشامدگویی */
+
+.admin-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 35px 40px;
+    background: linear-gradient(120deg, #172b3b, #1b3d46);
+    border: 1px solid #2b5960;
+    border-radius: 18px;
+    margin-bottom: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    display: inline-block;
+    color: #20b8aa;
+    background: rgba(32, 184, 170, 0.12);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.admin-welcome h1 {
+    color: #ffffff;
+    font-size: 27px;
+    margin: 0 0 15px;
+}
+
+.admin-welcome p {
+    color: #b8c7d9;
+    font-size: 14px;
+    line-height: 2;
+    margin: 0;
+}
+
+.welcome-icon {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #20b8aa;
+    font-size: 42px;
+    background: rgba(32, 184, 170, 0.12);
+    border: 1px solid rgba(32, 184, 170, 0.25);
+    border-radius: 22px;
+}
+
+/* عنوان بخش مدیریت */
+
+.admin-section-heading {
+    margin-bottom: 22px;
+    text-align: center;
+    justify-content: center;
+}
+
+.admin-section-heading h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.admin-section-heading p {
+    color: #91a3b8;
+    font-size: 13px;
+}
+
+/* کارت‌های مدیریتی */
+
+.admin-dashboard-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.admin-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 220px;
+    padding: 25px;
+    background: #172334;
+    border: 1px solid #2b3b50;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-7px);
+    background: #1b303e;
+    border-color: #20b8aa;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.admin-card-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(32, 184, 170, 0.12);
+    border: 1px solid rgba(32, 184, 170, 0.2);
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.admin-card-content h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.admin-card-content p {
+    color: #9aacc0;
+    font-size: 13px;
+    line-height: 2;
+    margin: 0;
+}
+
+.admin-card-arrow {
+    color: #20b8aa;
+    font-size: 22px;
+    margin-top: auto;
+    transition: transform 0.3s ease;
+}
+
+.admin-card:hover .admin-card-arrow {
+    transform: translateX(-6px);
+}
+
+/* نمایش در موبایل و تبلت */
+
+@media (max-width: 900px) {
+    .admin-dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .admin-welcome {
+        padding: 25px 20px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 21px;
+    }
+
+    .welcome-icon {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 28px;
+    }
+
+    .admin-dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-card {
+        min-height: 190px;
+    }
+}
+/* پس‌زمینه اختصاصی پنل مدیریت */
+
+body:has(.admin-dashboard) {
+    
+    background-attachment: fixed;
+    background-color: #101827;
+}
