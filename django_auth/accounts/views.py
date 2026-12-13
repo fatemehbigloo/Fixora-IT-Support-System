@@ -440,3 +440,7 @@ def logout_view(request):
     logout(request)
     messages.success(request, 'با موفقیت از حساب خود خارج شدید.')
     return redirect('index')
+
+
+def contact_view(request):
+    return render(request, 'accounts/contact.html')

@@ -17,4 +17,6 @@ urlpatterns = [
     path('verify-password-reset/', views.verify_password_reset_view, name='verify_password_reset'),
     path('reset-password/', views.reset_password_view, name='reset_password'),
     path('profile/', views.profile_view, name='profile'),
+    path('contact/', views.contact_view, name='contact'),
+    
 ]
