@@ -496,7 +496,53 @@ def manage_users_view(request):
         'support_experts': support_experts,
     })
 
+@login_required
+def add_user_view(request):
 
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'admin':
+        messages.error(request, 'شما به این بخش دسترسی ندارید.')
+        return redirect('home')
+
+    if request.method == 'POST':
+
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        role = request.POST.get('role', '')
+
+        if not username or not email or not password or not role:
+            messages.error(request, 'لطفاً تمام فیلدها را تکمیل کنید.')
+            return redirect('add_user')
+
+        if role not in ['user', 'support']:
+            messages.error(request, 'نقش انتخاب‌شده معتبر نیست.')
+            return redirect('add_user')
+
+        if User.objects.filter(username=username).exists():
+            messages.error(request, 'این نام کاربری قبلاً ثبت شده است.')
+            return redirect('add_user')
+
+        if User.objects.filter(email=email).exists():
+            messages.error(request, 'این ایمیل قبلاً ثبت شده است.')
+            return redirect('add_user')
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+        Profile.objects.create(
+            user=user,
+            role=role
+        )
+
+        messages.success(request, 'حساب کاربری با موفقیت ایجاد شد.')
+        return redirect('manage_users')
+
+    return render(request, 'accounts/add_user.html')
 
 @login_required
 def profile_view(request):

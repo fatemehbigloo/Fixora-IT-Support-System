@@ -6,8 +6,16 @@
 {% block content %}
 <div class="dashboard-container">
 
-    <h1>مدیریت کاربران و کارشناسان</h1>
-    <p>از این بخش می‌تونی کاربران سامانه رو مشاهده و مدیریت کنی.</p>
+    <div class="manage-users-header">
+        <div>
+            <h1>مدیریت کاربران و کارشناسان</h1>
+            <p>از این بخش می‌تونی کاربران سامانه رو مشاهده و مدیریت کنی.</p>
+        </div>
+
+        <a href="{% url 'add_user' %}" class="primary-btn">
+            + افزودن کاربر جدید
+        </a>
+    </div>
 
     <div class="management-tabs">
         <button class="management-tab active"

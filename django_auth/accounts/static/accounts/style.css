@@ -1414,3 +1414,191 @@ body:has(.admin-dashboard) {
     background-attachment: fixed;
     background-color: #101827;
 }
+
+/* Header مدیریت کاربران */
+.manage-users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.manage-users-header h1 {
+    margin-bottom: 10px;
+}
+
+/* دکمه افزودن کاربر */
+.manage-users-header .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #20b8aa;
+    color: #101827;
+    text-decoration: none;
+    border: 1px solid #20b8aa;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.manage-users-header .primary-btn:hover {
+    background: #15998e;
+    border-color: #15998e;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(32, 184, 170, 0.2);
+}
+
+/* نمایش بهتر در موبایل */
+@media (max-width: 600px) {
+    .manage-users-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .manage-users-header .primary-btn {
+        width: 100%;
+    }
+}
+
+
+
+/* =========================
+   Add User Page
+========================= */
+
+.add-user-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 35px 40px;
+    background: #172334;
+    border: 1px solid #2b3b50;
+    border-radius: 18px;
+    box-sizing: border-box;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.add-user-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.add-user-header h2 {
+    color: #20b8aa;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.add-user-header p {
+    color: #aab8c8;
+    font-size: 14px;
+}
+
+.add-user-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.add-user-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.add-user-form label {
+    color: #e5edf5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.add-user-form input,
+.add-user-form select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    background: #101827;
+    color: #ffffff;
+    border: 1px solid #35465c;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.add-user-form input:focus,
+.add-user-form select:focus {
+    border-color: #20b8aa;
+    box-shadow: 0 0 0 3px rgba(32, 184, 170, 0.12);
+}
+
+.add-user-form select {
+    cursor: pointer;
+}
+
+.add-user-form .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.add-user-form .form-actions button,
+.add-user-form .form-actions a {
+    flex: 1;
+    min-height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.add-user-form .primary-btn {
+    background: #20b8aa;
+    color: #101827;
+    border: 1px solid #20b8aa;
+}
+
+.add-user-form .primary-btn:hover {
+    background: #15998e;
+    color: #ffffff;
+}
+
+.add-user-form .secondary-btn {
+    background: transparent;
+    color: #c4d0dd;
+    border: 1px solid #43546a;
+}
+
+.add-user-form .secondary-btn:hover {
+    background: #25364a;
+    border-color: #20b8aa;
+    color: #20b8aa;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .add-user-container {
+        width: calc(100% - 30px);
+        margin: 30px auto;
+        padding: 25px 20px;
+    }
+
+    .add-user-form .form-actions {
+        flex-direction: column;
+    }
+}
