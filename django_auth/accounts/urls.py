@@ -26,7 +26,10 @@ urlpatterns = [
     path(
     'toggle-user-status/<int:profile_id>/',
     views.toggle_user_status,
-    name='toggle_user_status'
-),
+    name='toggle_user_status'),
+    path(
+    'change-user-role/<int:profile_id>/',
+    views.change_user_role,
+    name='change_user_role'),
     
 ]

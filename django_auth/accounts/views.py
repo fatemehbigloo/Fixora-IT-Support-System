@@ -585,3 +585,36 @@ def toggle_user_status(request, profile_id):
 
     return redirect('manage_users')
 
+
+@login_required
+@require_POST
+def change_user_role(request, profile_id):
+
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'admin':
+        messages.error(request, 'شما اجازه انجام این عملیات را ندارید.')
+        return redirect('home')
+
+    target_profile = get_object_or_404(
+        Profile,
+        id=profile_id,
+        role__in=['user', 'support']
+    )
+
+    new_role = request.POST.get('role')
+
+    if new_role not in ['user', 'support']:
+        messages.error(request, 'نقش انتخاب‌شده معتبر نیست.')
+        return redirect('manage_users')
+
+    if target_profile.role == new_role:
+        messages.info(request, 'این کاربر در حال حاضر همین نقش را دارد.')
+        return redirect('manage_users')
+
+    target_profile.role = new_role
+    target_profile.save()
+
+    messages.success(request, 'نقش کاربر با موفقیت تغییر کرد.')
+
+    return redirect('manage_users')

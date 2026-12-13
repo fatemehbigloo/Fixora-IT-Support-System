@@ -21,6 +21,7 @@
         </button>
     </div>
 
+    <!-- کاربران عادی -->
     <div id="users" class="management-section">
         <h2>لیست کاربران عادی</h2>
 
@@ -34,11 +35,13 @@
                         <th>عملیات</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% for profile in regular_users %}
                     <tr>
                         <td>{{ profile.user.username }}</td>
                         <td>{{ profile.user.email }}</td>
+
                         <td>
                             {% if profile.user.is_active %}
                                 فعال
@@ -46,8 +49,10 @@
                                 غیرفعال
                             {% endif %}
                         </td>
+
                         <td>
-                            <form method="POST" action="{% url 'toggle_user_status' profile.id %}">
+                            <form method="POST"
+                                  action="{% url 'toggle_user_status' profile.id %}">
                                 {% csrf_token %}
 
                                 <button type="submit"
@@ -59,11 +64,22 @@
                                     {% endif %}
                                 </button>
                             </form>
+
+                            <form method="POST"
+                                  action="{% url 'change_user_role' profile.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="role" value="support">
+
+                                <button type="submit" class="role-button">
+                                    تبدیل به کارشناس
+                                </button>
+                            </form>
                         </td>
                     </tr>
+
                     {% empty %}
                     <tr>
-                        <td colspan="3">کاربری ثبت نشده است.</td>
+                        <td colspan="4">کاربری ثبت نشده است.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -71,6 +87,7 @@
         </div>
     </div>
 
+    <!-- کارشناسان پشتیبانی -->
     <div id="experts" class="management-section" style="display: none;">
         <h2>لیست کارشناسان پشتیبانی</h2>
 
@@ -84,11 +101,13 @@
                         <th>عملیات</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% for profile in support_experts %}
                     <tr>
                         <td>{{ profile.user.username }}</td>
                         <td>{{ profile.user.email }}</td>
+
                         <td>
                             {% if profile.user.is_active %}
                                 فعال
@@ -96,8 +115,10 @@
                                 غیرفعال
                             {% endif %}
                         </td>
+
                         <td>
-                            <form method="POST" action="{% url 'toggle_user_status' profile.id %}">
+                            <form method="POST"
+                                  action="{% url 'toggle_user_status' profile.id %}">
                                 {% csrf_token %}
 
                                 <button type="submit"
@@ -109,11 +130,22 @@
                                     {% endif %}
                                 </button>
                             </form>
+
+                            <form method="POST"
+                                  action="{% url 'change_user_role' profile.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="role" value="user">
+
+                                <button type="submit" class="role-button">
+                                    تبدیل به کاربر عادی
+                                </button>
+                            </form>
                         </td>
                     </tr>
+
                     {% empty %}
                     <tr>
-                        <td colspan="3">کارشناسی ثبت نشده است.</td>
+                        <td colspan="4">کارشناسی ثبت نشده است.</td>
                     </tr>
                     {% endfor %}
                 </tbody>

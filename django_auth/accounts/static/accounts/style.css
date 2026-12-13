@@ -1000,7 +1000,11 @@ main {
 }
 
 
-/* بخش مدیریت کاربران و کارشناسان */
+/* =========================
+   Management - Users & Experts
+========================= */
+
+/* نوار انتخاب بخش‌ها */
 
 .management-tabs {
     display: flex;
@@ -1034,10 +1038,14 @@ main {
     font-weight: bold;
 }
 
+/* عنوان جدول */
+
 .management-section h2 {
     color: #F1F5F9;
     margin-bottom: 20px;
 }
+
+/* محدوده جدول */
 
 .management-table-wrapper {
     width: 100%;
@@ -1046,39 +1054,113 @@ main {
 
 .management-table {
     width: 100%;
+    min-width: 760px;
     border-collapse: separate;
-    border-spacing: 0 10px;
+    border-spacing: 0 12px;
     text-align: right;
 }
 
+/* سرستون‌ها */
+
 .management-table th {
-    padding: 14px;
+    padding: 15px;
     color: #A7D5CE;
     font-weight: 600;
     background: #172334;
+    border-bottom: 2px solid #20b8aa;
 }
+
+/* ردیف‌ها */
 
 .management-table td {
     padding: 16px 14px;
     color: #F1F5F9;
     background: #183B42;
-    border-top: 1px solid #397C78;
-    border-bottom: 1px solid #397C78;
+    border-top: 1px solid #20b8aa;
+    border-bottom: 1px solid #20b8aa;
 }
 
 .management-table td:first-child {
-    border-right: 1px solid #397C78;
+    border-right: 1px solid #20b8aa;
     border-radius: 0 10px 10px 0;
 }
 
 .management-table td:last-child {
-    border-left: 1px solid #397C78;
+    border-left: 1px solid #20b8aa;
     border-radius: 10px 0 0 10px;
 }
 
 .management-table tbody tr:hover td {
     background: #20504F;
 }
+
+/* چیدمان افقی دکمه‌های عملیات */
+
+.management-table td:last-child {
+    white-space: nowrap;
+    min-width: 280px;
+}
+
+.management-table td form {
+    display: inline-flex;
+    width: auto;
+    margin: 3px;
+    vertical-align: middle;
+}
+
+/* تنظیم مشترک دکمه‌ها */
+
+.management-table .status-button,
+.management-table .role-button {
+    min-width: 110px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+/* غیرفعال کردن حساب */
+
+.management-table .status-button.deactivate {
+    background: #754044;
+    color: #ffe4e6;
+    border: 1px solid #a65a60;
+}
+
+.management-table .status-button.deactivate:hover {
+    background: #963f48;
+}
+
+/* فعال کردن حساب */
+
+.management-table .status-button.activate {
+    background: #20b8aa;
+    color: #101827;
+    border: 1px solid #20b8aa;
+}
+
+.management-table .status-button.activate:hover {
+    background: #15998e;
+}
+
+/* تغییر نقش */
+
+.management-table .role-button {
+    background: #172f43;
+    color: #7de1d5;
+    border: 1px solid #20b8aa;
+}
+
+.management-table .role-button:hover {
+    background: #20b8aa;
+    color: #101827;
+}
+
+/* نمایش در موبایل */
 
 @media (max-width: 600px) {
     .management-tabs {
@@ -1088,36 +1170,4 @@ main {
     .management-tab {
         width: 100%;
     }
-
-    .management-table {
-        min-width: 500px;
-    }
-}
-
-
-.status-button {
-    padding: 8px 14px;
-    border: none;
-    border-radius: 7px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.status-button.deactivate {
-    background: #754044;
-    color: #ffe4e6;
-}
-
-.status-button.deactivate:hover {
-    background: #963f48;
-}
-
-.status-button.activate {
-    background: #20b8aa;
-    color: #101827;
-}
-
-.status-button.activate:hover {
-    background: #15998e;
 }
