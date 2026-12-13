@@ -15,9 +15,19 @@
     </p>
 
     <div class="dashboard-actions">
-        <a href="#">ثبت درخواست جدید</a>
-        <a href="#">درخواست‌های من</a>
-        <a href="#">اطلاعات حساب کاربری</a>
+
+        <a href="{% url 'create_support_request' %}">
+            ثبت درخواست جدید
+        </a>
+
+        <a href="{% url 'my_requests' %}">
+            درخواست‌های من
+        </a>
+
+        <a href="{% url 'profile' %}">
+            اطلاعات حساب کاربری
+        </a>
+
     </div>
 
 </div>

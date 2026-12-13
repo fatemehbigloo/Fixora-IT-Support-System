@@ -27,7 +27,25 @@
 
 
         <nav class="site-nav">
-            <a href="/">صفحه اصلی</a>
+            {% if request.user.is_authenticated %}
+
+                {% if request.user.profile.role == 'user' %}
+                    <a href="{% url 'user_dashboard' %}">صفحه اصلی</a>
+
+                {% elif request.user.profile.role == 'support' %}
+                    <a href="{% url 'support_dashboard' %}">صفحه اصلی</a>
+
+                {% elif request.user.profile.role == 'admin' %}
+                    <a href="{% url 'admin_dashboard' %}">صفحه اصلی</a>
+
+                {% endif %}
+
+            {% else %}
+                <a href="{% url 'index' %}">صفحه اصلی</a>
+            {% endif %}
+
+
+
             <a href="{% url 'contact' %}">تماس با ما</a>
             {% if request.user.is_authenticated %}
 

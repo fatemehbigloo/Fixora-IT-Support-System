@@ -1,4 +1,6 @@
 from django.db import models
+from django.db import models
+from django.contrib.auth.models import User
 
 
 class PendingRegistration(models.Model):
@@ -68,3 +70,107 @@ class ContactMessage(models.Model):
         ordering = ['-created_at']
 
 
+
+
+
+class SupportRequest(models.Model):
+
+    CATEGORY_CHOICES = [
+        ('software', 'نرم‌افزار'),
+        ('hardware', 'سخت‌افزار'),
+        ('network', 'شبکه'),
+        ('other', 'سایر'),
+    ]
+
+    PRIORITY_CHOICES = [
+        ('normal', 'عادی'),
+        ('medium', 'متوسط'),
+        ('urgent', 'فوری'),
+    ]
+
+    STATUS_CHOICES = [
+        ('pending', 'در انتظار بررسی'),
+        ('in_progress', 'در حال انجام'),
+        ('answered', 'پاسخ داده شده'),
+        ('closed', 'بسته شده'),
+    ]
+
+    title = models.CharField(max_length=200, verbose_name='عنوان درخواست')
+
+    category = models.CharField(
+        max_length=20,
+        choices=CATEGORY_CHOICES,
+        verbose_name='دسته‌بندی'
+    )
+
+    description = models.TextField(verbose_name='شرح مشکل')
+
+    priority = models.CharField(
+        max_length=10,
+        choices=PRIORITY_CHOICES,
+        default='normal',
+        verbose_name='اولویت'
+    )
+
+    created_by = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='support_requests',
+        verbose_name='ثبت‌کننده'
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='تاریخ ثبت'
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='pending',
+        verbose_name='وضعیت درخواست'
+    )
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = 'درخواست پشتیبانی'
+        verbose_name_plural = 'درخواست‌های پشتیبانی'
+        ordering = ['-created_at']
+
+
+
+
+class SupportResponse(models.Model):
+
+    support_request = models.ForeignKey(
+        SupportRequest,
+        on_delete=models.CASCADE,
+        related_name='responses',
+        verbose_name='درخواست پشتیبانی'
+    )
+
+    expert = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='support_responses',
+        verbose_name='کارشناس پاسخ‌دهنده'
+    )
+
+    message = models.TextField(
+        verbose_name='متن پاسخ'
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='تاریخ پاسخ'
+    )
+
+    def __str__(self):
+        return f"پاسخ به {self.support_request.title}"
+
+    class Meta:
+        verbose_name = 'پاسخ کارشناس'
+        verbose_name_plural = 'پاسخ‌های کارشناسان'
+        ordering = ['created_at']

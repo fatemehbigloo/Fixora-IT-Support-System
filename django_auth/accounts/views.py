@@ -2,9 +2,8 @@
 import secrets
 from datetime import timedelta
 
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
-from .models import PendingRegistration, PasswordReset, Profile
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import PendingRegistration, PasswordReset, Profile, SupportRequest, SupportResponse
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import login, authenticate
@@ -13,13 +12,13 @@ from django.contrib.auth.hashers import make_password, check_password
 from django.core.mail import send_mail
 from django.conf import settings
 
-from .models import PendingRegistration, PasswordReset, Profile
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
 from django.views.decorators.http import require_POST
-
+from .forms import SupportRequestForm, SupportResponseForm
+from django.contrib.auth.decorators import login_required
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username', '').strip()
@@ -398,7 +397,6 @@ def reset_password_view(request):
     return render(request, 'accounts/reset_password.html')
 
 
-
 @login_required
 def user_dashboard_view(request):
     profile = getattr(request.user, 'profile', None)
@@ -409,7 +407,6 @@ def user_dashboard_view(request):
 
     return render(request, 'accounts/user_dashboard.html')
 
-
 @login_required
 def support_dashboard_view(request):
     profile = getattr(request.user, 'profile', None)
@@ -418,7 +415,49 @@ def support_dashboard_view(request):
         messages.error(request, 'شما به این پنل دسترسی ندارید.')
         return redirect('home')
 
-    return render(request, 'accounts/support_dashboard.html')
+    requests = SupportRequest.objects.all()
+
+    return render(request, 'accounts/support_dashboard.html', {
+        'requests': requests
+    })
+
+
+@login_required
+def respond_to_request(request, request_id):
+
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'support':
+        messages.error(request, 'شما به این بخش دسترسی ندارید.')
+        return redirect('home')
+
+    support_request = get_object_or_404(
+        SupportRequest,
+        id=request_id
+    )
+
+    if request.method == 'POST':
+        form = SupportResponseForm(request.POST)
+
+        if form.is_valid():
+            response = form.save(commit=False)
+            response.support_request = support_request
+            response.expert = request.user
+            response.save()
+
+            support_request.status = 'answered'
+            support_request.save()
+
+            messages.success(request, 'پاسخ با موفقیت ثبت شد.')
+            return redirect('support_dashboard')
+
+    else:
+        form = SupportResponseForm()
+
+    return render(request, 'accounts/respond_to_request.html', {
+        'form': form,
+        'support_request': support_request
+    })
 
 
 @login_required
@@ -444,3 +483,47 @@ def logout_view(request):
 
 def contact_view(request):
     return render(request, 'accounts/contact.html')
+
+
+
+
+@login_required
+def create_support_request(request):
+
+    if request.method == 'POST':
+        form = SupportRequestForm(request.POST)
+
+        if form.is_valid():
+            support_request = form.save(commit=False)
+
+            support_request.created_by = request.user
+
+            support_request.save()
+
+            messages.success(request, 'درخواست پشتیبانی با موفقیت ثبت شد.')
+
+            return redirect('my_requests')
+
+    else:
+        form = SupportRequestForm()
+
+    return render(request, 'accounts/create_support_request.html', {
+        'form': form
+    })
+
+
+
+
+@login_required
+def my_requests_view(request):
+
+    requests = SupportRequest.objects.filter(
+        created_by=request.user
+    )
+
+    return render(request, 'accounts/my_requests.html', {
+        'requests': requests
+    })
+
+
+

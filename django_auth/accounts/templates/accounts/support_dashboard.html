@@ -4,6 +4,7 @@
 {% block title %}پنل کارشناس | Fixora{% endblock %}
 
 {% block content %}
+
 <div class="dashboard-container">
 
     <h1>پنل کارشناس پشتیبانی</h1>
@@ -15,10 +16,83 @@
     </p>
 
     <div class="dashboard-actions">
-        <a href="#">درخواست‌های جدید</a>
-        <a href="#">درخواست‌های در حال بررسی</a>
-        <a href="#">درخواست‌های پاسخ داده شده</a>
+
+        <a href="{% url 'support_dashboard' %}">
+            مشاهده همه درخواست‌ها
+        </a>
+
+        <a href="#">
+            درخواست‌های جدید
+        </a>
+
+        <a href="#">
+            درخواست‌های در حال بررسی
+        </a>
+
+        <a href="#">
+            درخواست‌های پاسخ داده شده
+        </a>
+
     </div>
 
+    <hr>
+
+    <h2>فهرست درخواست‌های پشتیبانی</h2>
+
+    {% if requests %}
+
+        <div class="requests-list">
+
+            {% for item in requests %}
+
+                <div class="request-card">
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p>
+                        <strong>ثبت‌کننده:</strong>
+                        {{ item.created_by.username }}
+                    </p>
+
+                    <p>
+                        <strong>دسته‌بندی:</strong>
+                        {{ item.get_category_display }}
+                    </p>
+
+                    <p>
+                        <strong>اولویت:</strong>
+                        {{ item.get_priority_display }}
+                    </p>
+
+                    <p>
+                        <strong>تاریخ ثبت:</strong>
+                        {{ item.created_at|date:"Y/m/d - H:i" }}
+                    </p>
+
+                    <p>
+                        <strong>وضعیت:</strong>
+                        {{ item.get_status_display }}
+                    </p>
+
+                    <p>
+                        <strong>شرح مشکل:</strong>
+                        {{ item.description }}
+                    </p>
+                    <a href="{% url 'respond_to_request' item.id %}" class="auth-submit">
+                        پاسخ به این درخواست
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>هنوز هیچ درخواست پشتیبانی ثبت نشده است.</p>
+
+    {% endif %}
+
 </div>
+
 {% endblock %}

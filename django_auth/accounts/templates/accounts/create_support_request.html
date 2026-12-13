@@ -1,0 +1,49 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}ثبت درخواست پشتیبانی | Fixora{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <section class="auth-card">
+
+        <h2>ثبت درخواست پشتیبانی</h2>
+
+        <p>مشکل خود را ثبت کنید تا کارشناسان پشتیبانی آن را بررسی کنند.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="error-message">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="auth-submit">
+                ثبت درخواست
+            </button>
+
+        </form>
+
+        <a href="{% url 'user_dashboard' %}">
+            بازگشت به پنل کاربری
+        </a>
+
+    </section>
+</div>
+
+{% endblock %}

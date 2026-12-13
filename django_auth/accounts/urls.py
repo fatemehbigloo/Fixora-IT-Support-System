@@ -18,5 +18,9 @@ urlpatterns = [
     path('reset-password/', views.reset_password_view, name='reset_password'),
     path('profile/', views.profile_view, name='profile'),
     path('contact/', views.contact_view, name='contact'),
+
+    path('create-request/', views.create_support_request, name='create_support_request'),
+    path('my-requests/', views.my_requests_view, name='my_requests'),
+    path('respond-to-request/<int:request_id>/',views.respond_to_request,name='respond_to_request'),
     
 ]

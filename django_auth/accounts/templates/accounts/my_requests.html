@@ -1,0 +1,103 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}درخواست‌های من | Fixora{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2>درخواست‌های پشتیبانی من</h2>
+
+    <a href="{% url 'create_support_request' %}" class="auth-submit">
+        ثبت درخواست جدید
+    </a>
+
+    {% if requests %}
+
+        <div class="requests-list">
+
+            {% for item in requests %}
+
+                <div class="request-card">
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p>
+                        <strong>دسته‌بندی:</strong>
+                        {{ item.get_category_display }}
+                    </p>
+
+                    <p>
+                        <strong>اولویت:</strong>
+                        {{ item.get_priority_display }}
+                    </p>
+
+                    <p>
+                        <strong>وضعیت:</strong>
+                        {{ item.get_status_display }}
+                    </p>
+
+                    <p>
+                        <strong>ثبت‌کننده:</strong>
+                        {{ item.created_by.username }}
+                    </p>
+
+                    <p>
+                        <strong>تاریخ ثبت:</strong>
+                        {{ item.created_at|date:"Y/m/d - H:i" }}
+                    </p>
+
+                    <p>
+                        <strong>شرح مشکل:</strong>
+                        {{ item.description }}
+                    </p>
+                    <hr>
+
+                    <h4>پاسخ‌های کارشناس</h4>
+
+                    {% if item.responses.all %}
+
+                        {% for response in item.responses.all %}
+
+                            <div class="response-card">
+
+                                <p>
+                                    <strong>کارشناس:</strong>
+                                    {{ response.expert.username }}
+                                </p>
+
+                                <p>
+                                    <strong>متن پاسخ:</strong>
+                                    {{ response.message }}
+                                </p>
+
+                                <p>
+                                    <strong>تاریخ پاسخ:</strong>
+                                    {{ response.created_at|date:"Y/m/d - H:i" }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p>هنوز پاسخی برای این درخواست ثبت نشده است.</p>
+
+                    {% endif %}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>هنوز هیچ درخواست پشتیبانی ثبت نکرده‌اید.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
