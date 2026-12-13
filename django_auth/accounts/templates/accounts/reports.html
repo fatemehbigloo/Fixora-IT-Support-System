@@ -1,0 +1,53 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <h1>گزارش‌ها و آمار سیستم</h1>
+    <p>نمای کلی از وضعیت کاربران و درخواست‌های پشتیبانی</p>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>کاربران عادی</h3>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>کارشناسان پشتیبانی</h3>
+            <p>{{ total_experts }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>کل درخواست‌ها</h3>
+            <p>{{ total_requests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>در انتظار بررسی</h3>
+            <p>{{ pending_requests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>در حال بررسی</h3>
+            <p>{{ in_progress_requests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>پاسخ داده‌شده</h3>
+            <p>{{ answered_requests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>بسته‌شده</h3>
+            <p>{{ closed_requests }}</p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'admin_dashboard' %}" class="secondary">
+        بازگشت به پنل مدیریت
+    </a>
+
+</div>
+{% endblock %}

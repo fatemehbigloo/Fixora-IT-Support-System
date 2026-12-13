@@ -618,3 +618,24 @@ def change_user_role(request, profile_id):
     messages.success(request, 'نقش کاربر با موفقیت تغییر کرد.')
 
     return redirect('manage_users')
+
+
+@login_required
+def reports_view(request):
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'admin':
+        messages.error(request, 'شما به این بخش دسترسی ندارید.')
+        return redirect('home')
+
+    context = {
+        'total_users': Profile.objects.filter(role='user').count(),
+        'total_experts': Profile.objects.filter(role='support').count(),
+        'total_requests': SupportRequest.objects.count(),
+        'pending_requests': SupportRequest.objects.filter(status='pending').count(),
+        'in_progress_requests': SupportRequest.objects.filter(status='in_progress').count(),
+        'answered_requests': SupportRequest.objects.filter(status='answered').count(),
+        'closed_requests': SupportRequest.objects.filter(status='closed').count(),
+    }
+
+    return render(request, 'accounts/reports.html', context)
