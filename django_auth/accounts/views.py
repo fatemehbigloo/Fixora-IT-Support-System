@@ -410,6 +410,7 @@ def user_dashboard_view(request):
 
     return render(request, 'accounts/user_dashboard.html')
 
+
 @login_required
 def support_dashboard_view(request):
     profile = getattr(request.user, 'profile', None)
@@ -418,13 +419,14 @@ def support_dashboard_view(request):
         messages.error(request, 'شما به این پنل دسترسی ندارید.')
         return redirect('home')
 
-    requests = SupportRequest.objects.all()
+    requests = SupportRequest.objects.all().prefetch_related(
+        'responses',
+        'responses__sender'
+    ).order_by('-created_at')
 
     return render(request, 'accounts/support_dashboard.html', {
         'requests': requests
     })
-
-
 @login_required
 def respond_to_request(request, request_id):
 
@@ -439,17 +441,24 @@ def respond_to_request(request, request_id):
         id=request_id
     )
 
+    if support_request.status == 'closed':
+        messages.error(request, 'این درخواست بسته شده است.')
+        return redirect('support_dashboard')
+
     if request.method == 'POST':
         form = SupportResponseForm(request.POST)
 
         if form.is_valid():
             response = form.save(commit=False)
+
             response.support_request = support_request
-            response.expert = request.user
+            response.sender = request.user
+            response.sender_type = 'support'
+
             response.save()
 
             support_request.status = 'answered'
-            support_request.save()
+            support_request.save(update_fields=['status'])
 
             messages.success(request, 'پاسخ با موفقیت ثبت شد.')
             return redirect('support_dashboard')
@@ -461,6 +470,7 @@ def respond_to_request(request, request_id):
         'form': form,
         'support_request': support_request
     })
+
 
 
 @login_required
@@ -587,18 +597,52 @@ def create_support_request(request):
 
 
 
-
 @login_required
 def my_requests_view(request):
 
     requests = SupportRequest.objects.filter(
         created_by=request.user
-    )
+    ).prefetch_related('responses').order_by('-created_at')
 
     return render(request, 'accounts/my_requests.html', {
         'requests': requests
     })
 
+
+@login_required
+def send_request_message(request, request_id):
+
+    if request.method == 'POST':
+
+        support_request = get_object_or_404(
+            SupportRequest,
+            id=request_id,
+            created_by=request.user
+        )
+
+        if support_request.status == 'closed':
+            messages.error(request, 'این درخواست بسته شده و امکان ارسال پیام وجود ندارد.')
+            return redirect('my_requests')
+
+        message_text = request.POST.get('message', '').strip()
+
+        if not message_text:
+            messages.error(request, 'متن پیام نمی‌تواند خالی باشد.')
+            return redirect('my_requests')
+
+        SupportResponse.objects.create(
+            support_request=support_request,
+            sender=request.user,
+            sender_type='user',
+            message=message_text
+        )
+
+        support_request.status = 'pending'
+        support_request.save(update_fields=['status'])
+
+        messages.success(request, 'پیام شما با موفقیت ارسال شد.')
+
+    return redirect('my_requests')
 
 
 @login_required

@@ -1602,3 +1602,204 @@ body:has(.admin-dashboard) {
         flex-direction: column;
     }
 }
+
+
+/* =========================
+   User Dashboard
+========================= */
+
+.user-dashboard {
+    width: 100%;
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 25px;
+    box-sizing: border-box;
+}
+
+/* Welcome */
+
+.user-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 40px;
+    background: linear-gradient(120deg, #172334, #1c3446);
+    border: 1px solid #2b3b50;
+    border-radius: 18px;
+    margin-bottom: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.user-welcome::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(32, 184, 170, 0.15);
+    border-radius: 50%;
+    left: -60px;
+    bottom: -130px;
+}
+
+.user-welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    color: #20b8aa;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.user-welcome h1 {
+    color: #ffffff;
+    font-size: 29px;
+    margin: 18px 0 12px;
+}
+
+.user-welcome h1 span {
+    color: #20b8aa;
+}
+
+.user-welcome p {
+    color: #aab8c8;
+    font-size: 14px;
+    line-height: 2;
+    margin: 0;
+    max-width: 650px;
+}
+
+.user-welcome-icon {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(32, 184, 170, 0.4);
+    border-radius: 22px;
+    color: #20b8aa;
+    font-size: 48px;
+    background: rgba(32, 184, 170, 0.08);
+}
+
+/* Section Heading */
+
+.user-section-heading {
+    margin-bottom: 25px;
+}
+
+.user-section-heading h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.user-section-heading p {
+    color: #91a1b5;
+    font-size: 13px;
+}
+
+/* Cards */
+
+.user-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.user-dashboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 210px;
+    padding: 27px;
+    box-sizing: border-box;
+    background: #172334;
+    border: 1px solid #2b3b50;
+    border-radius: 15px;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.user-dashboard-card:hover {
+    transform: translateY(-6px);
+    border-color: #20b8aa;
+    background: #1b2c3e;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.user-card-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(32, 184, 170, 0.12);
+    border: 1px solid rgba(32, 184, 170, 0.25);
+    border-radius: 13px;
+    color: #20b8aa;
+    font-size: 27px;
+}
+
+.user-card-content h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.user-card-content p {
+    color: #9cabbc;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.user-card-arrow {
+    position: absolute;
+    left: 25px;
+    bottom: 25px;
+    color: #20b8aa;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.user-dashboard-card:hover .user-card-arrow {
+    transform: translateX(-5px);
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .user-dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .user-dashboard {
+        padding: 0 15px;
+        margin: 25px auto;
+    }
+
+    .user-welcome {
+        padding: 25px;
+    }
+
+    .user-welcome-icon {
+        display: none;
+    }
+
+    .user-welcome h1 {
+        font-size: 23px;
+    }
+
+    .user-dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}

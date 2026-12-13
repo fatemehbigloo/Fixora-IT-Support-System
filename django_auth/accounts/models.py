@@ -141,8 +141,12 @@ class SupportRequest(models.Model):
 
 
 
-
 class SupportResponse(models.Model):
+
+    SENDER_CHOICES = [
+        ('user', 'کاربر'),
+        ('support', 'کارشناس پشتیبانی'),
+    ]
 
     support_request = models.ForeignKey(
         SupportRequest,
@@ -151,26 +155,39 @@ class SupportResponse(models.Model):
         verbose_name='درخواست پشتیبانی'
     )
 
-    expert = models.ForeignKey(
+    sender = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
-        related_name='support_responses',
-        verbose_name='کارشناس پاسخ‌دهنده'
+        related_name='support_messages',
+        default=1,
+        verbose_name='فرستنده پیام'
+    )
+
+    sender_type = models.CharField(
+        max_length=10,
+        choices=SENDER_CHOICES,
+        default='support',
+        verbose_name='نوع فرستنده'
     )
 
     message = models.TextField(
-        verbose_name='متن پاسخ'
+        verbose_name='متن پیام'
     )
 
     created_at = models.DateTimeField(
         auto_now_add=True,
-        verbose_name='تاریخ پاسخ'
+        verbose_name='تاریخ ارسال'
     )
 
     def __str__(self):
-        return f"پاسخ به {self.support_request.title}"
+        return f"پیام {self.sender.username} برای {self.support_request.title}"
 
     class Meta:
-        verbose_name = 'پاسخ کارشناس'
-        verbose_name_plural = 'پاسخ‌های کارشناسان'
+        verbose_name = 'پیام پشتیبانی'
+        verbose_name_plural = 'پیام‌های پشتیبانی'
         ordering = ['created_at']
+
+
+
+
+    

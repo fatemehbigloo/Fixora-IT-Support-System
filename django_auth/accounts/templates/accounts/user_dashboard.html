@@ -4,31 +4,78 @@
 {% block title %}پنل کاربری | Fixora{% endblock %}
 
 {% block content %}
-<div class="dashboard-container">
 
-    <h1>پنل کاربری Fixora</h1>
+<div class="user-dashboard">
 
-    <p>خوش آمدی {{ request.user.username }}</p>
+    <!-- Welcome Section -->
+    <div class="user-welcome">
+        <div class="user-welcome-content">
+            <span class="welcome-label">پنل کاربری Fixora</span>
 
-    <p>
-        از این بخش می‌تونی درخواست‌های پشتیبانی خودت رو مدیریت کنی.
-    </p>
+            <h1>
+                خوش آمدی،
+                <span>{{ request.user.username }}</span>
+            </h1>
 
-    <div class="dashboard-actions">
+            <p>
+                از اینجا می‌تونی درخواست‌های پشتیبانی خودت رو ثبت و پیگیری کنی.
+                ما برای حل مشکلاتت همراهت هستیم.
+            </p>
+        </div>
 
-        <a href="{% url 'create_support_request' %}">
-            ثبت درخواست جدید
+        <div class="user-welcome-icon">✦</div>
+    </div>
+
+    <!-- Section Heading -->
+    <div class="user-section-heading">
+        <h2>دسترسی سریع</h2>
+        <p>برای ادامه، بخش موردنظرت رو انتخاب کن.</p>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="user-dashboard-cards">
+
+        <a href="{% url 'create_support_request' %}"
+           class="user-dashboard-card">
+
+            <div class="user-card-icon">＋</div>
+
+            <div class="user-card-content">
+                <h3>ثبت درخواست جدید</h3>
+                <p>مشکل جدیدت رو ثبت کن تا کارشناسان بررسی کنن.</p>
+            </div>
+
+            <span class="user-card-arrow">←</span>
         </a>
 
-        <a href="{% url 'my_requests' %}">
-            درخواست‌های من
+        <a href="{% url 'my_requests' %}"
+           class="user-dashboard-card">
+
+            <div class="user-card-icon">▤</div>
+
+            <div class="user-card-content">
+                <h3>درخواست‌های من</h3>
+                <p>وضعیت درخواست‌ها و پاسخ کارشناسان رو پیگیری کن.</p>
+            </div>
+
+            <span class="user-card-arrow">←</span>
         </a>
 
-        <a href="{% url 'profile' %}">
-            اطلاعات حساب کاربری
+        <a href="{% url 'profile' %}"
+           class="user-dashboard-card">
+
+            <div class="user-card-icon">♙</div>
+
+            <div class="user-card-content">
+                <h3>اطلاعات حساب کاربری</h3>
+                <p>اطلاعات حساب و مشخصات کاربری خودت رو مشاهده کن.</p>
+            </div>
+
+            <span class="user-card-arrow">←</span>
         </a>
 
     </div>
 
 </div>
+
 {% endblock %}

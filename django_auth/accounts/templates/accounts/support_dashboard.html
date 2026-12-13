@@ -12,25 +12,14 @@
     <p>خوش آمدی {{ request.user.username }}</p>
 
     <p>
-        از این بخش می‌تونی درخواست‌های پشتیبانی کاربران رو مدیریت و بررسی کنی.
+        از این بخش می‌تونی درخواست‌های کاربران رو بررسی کنی
+        و به پیام‌های آن‌ها پاسخ بدی.
     </p>
 
     <div class="dashboard-actions">
 
         <a href="{% url 'support_dashboard' %}">
-            مشاهده همه درخواست‌ها
-        </a>
-
-        <a href="#">
-            درخواست‌های جدید
-        </a>
-
-        <a href="#">
-            درخواست‌های در حال بررسی
-        </a>
-
-        <a href="#">
-            درخواست‌های پاسخ داده شده
+            همه درخواست‌ها
         </a>
 
     </div>
@@ -74,13 +63,66 @@
                         {{ item.get_status_display }}
                     </p>
 
-                    <p>
+                    <div class="request-description">
                         <strong>شرح مشکل:</strong>
-                        {{ item.description }}
-                    </p>
-                    <a href="{% url 'respond_to_request' item.id %}" class="auth-submit">
-                        پاسخ به این درخواست
-                    </a>
+                        <p>{{ item.description|linebreaksbr }}</p>
+                    </div>
+
+                    <hr>
+
+                    <div class="request-responses">
+
+                        <h4>گفت‌وگو با کاربر</h4>
+
+                        {% for response in item.responses.all %}
+
+                            <div class="response-card {% if response.sender_type == 'user' %}user-message{% else %}expert-message{% endif %}">
+
+                                <div class="response-header">
+
+                                    <strong>
+                                        {% if response.sender_type == 'user' %}
+                                            کاربر: {{ response.sender.username }}
+                                        {% else %}
+                                            کارشناس: {{ response.sender.username }}
+                                        {% endif %}
+                                    </strong>
+
+                                    <span>
+                                        {{ response.created_at|date:"Y/m/d - H:i" }}
+                                    </span>
+
+                                </div>
+
+                                <p>{{ response.message|linebreaksbr }}</p>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p class="no-response">
+                                هنوز پیامی برای این درخواست ارسال نشده است.
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% if item.status != 'closed' %}
+
+                        <a href="{% url 'respond_to_request' item.id %}"
+                           class="auth-submit">
+                            پاسخ به کاربر
+                        </a>
+
+                    {% else %}
+
+                        <p class="closed-message">
+                            این درخواست توسط کاربر بسته شده است.
+                        </p>
+
+                    {% endif %}
+
                 </div>
 
             {% endfor %}

@@ -1,5 +1,8 @@
 from django.urls import path
 from . import views
+from .views import send_request_message
+
+
 
 urlpatterns = [
     path('', views.index_view, name='index'),
@@ -27,5 +30,9 @@ urlpatterns = [
     path('change-user-role/<int:profile_id>/',views.change_user_role,name='change_user_role'),
     path('reports/', views.reports_view, name='reports'),
     path('add-user/', views.add_user_view, name='add_user'),
-    
+    path(
+    'send-request-message/<int:request_id>/',
+    send_request_message,
+    name='send_request_message'
+),
 ]

@@ -5,13 +5,18 @@
 
 {% block content %}
 
-<div class="dashboard-container">
+<div class="dashboard-container my-requests-page">
 
-    <h2>درخواست‌های پشتیبانی من</h2>
+    <div class="my-requests-header">
+        <div>
+            <h1>درخواست‌های پشتیبانی من</h1>
+            <p>در این بخش می‌تونی درخواست‌ها و پیام‌های ردوبدل‌شده با کارشناسان رو دنبال کنی.</p>
+        </div>
 
-    <a href="{% url 'create_support_request' %}" class="auth-submit">
-        ثبت درخواست جدید
-    </a>
+        <a href="{% url 'create_support_request' %}" class="auth-submit">
+            + ثبت درخواست جدید
+        </a>
+    </div>
 
     {% if requests %}
 
@@ -21,71 +26,112 @@
 
                 <div class="request-card">
 
-                    <h3>{{ item.title }}</h3>
+                    <div class="request-card-header">
+                        <div>
+                            <h3>{{ item.title }}</h3>
+                            <span class="request-date">
+                                ثبت شده در:
+                                {{ item.created_at|date:"Y/m/d - H:i" }}
+                            </span>
+                        </div>
 
-                    <p>
-                        <strong>دسته‌بندی:</strong>
-                        {{ item.get_category_display }}
-                    </p>
+                        <span class="request-status status-{{ item.status }}">
+                            {{ item.get_status_display }}
+                        </span>
+                    </div>
 
-                    <p>
-                        <strong>اولویت:</strong>
-                        {{ item.get_priority_display }}
-                    </p>
+                    <div class="request-info-grid">
 
-                    <p>
-                        <strong>وضعیت:</strong>
-                        {{ item.get_status_display }}
-                    </p>
+                        <div class="request-info-item">
+                            <span>دسته‌بندی</span>
+                            <strong>{{ item.get_category_display }}</strong>
+                        </div>
 
-                    <p>
-                        <strong>ثبت‌کننده:</strong>
-                        {{ item.created_by.username }}
-                    </p>
+                        <div class="request-info-item">
+                            <span>اولویت</span>
+                            <strong>{{ item.get_priority_display }}</strong>
+                        </div>
 
-                    <p>
-                        <strong>تاریخ ثبت:</strong>
-                        {{ item.created_at|date:"Y/m/d - H:i" }}
-                    </p>
+                        <div class="request-info-item">
+                            <span>ثبت‌کننده</span>
+                            <strong>{{ item.created_by.username }}</strong>
+                        </div>
 
-                    <p>
-                        <strong>شرح مشکل:</strong>
-                        {{ item.description }}
-                    </p>
-                    <hr>
+                    </div>
 
-                    <h4>پاسخ‌های کارشناس</h4>
+                    <div class="request-description">
+                        <h4>شرح مشکل</h4>
+                        <p>{{ item.description|linebreaksbr }}</p>
+                    </div>
 
-                    {% if item.responses.all %}
+                    <div class="request-responses">
+
+                        <h4>گفت‌وگو با کارشناس</h4>
 
                         {% for response in item.responses.all %}
 
-                            <div class="response-card">
+                            <div class="response-card {% if response.sender_type == 'user' %}user-message{% else %}expert-message{% endif %}">
 
-                                <p>
-                                    <strong>کارشناس:</strong>
-                                    {{ response.expert.username }}
-                                </p>
+                                <div class="response-header">
 
-                                <p>
-                                    <strong>متن پاسخ:</strong>
-                                    {{ response.message }}
-                                </p>
+                                    <strong>
+                                        {% if response.sender_type == 'user' %}
+                                            شما
+                                        {% else %}
+                                            کارشناس پشتیبانی: {{ response.sender.username }}
+                                        {% endif %}
+                                    </strong>
 
-                                <p>
-                                    <strong>تاریخ پاسخ:</strong>
-                                    {{ response.created_at|date:"Y/m/d - H:i" }}
-                                </p>
+                                    <span>
+                                        {{ response.created_at|date:"Y/m/d - H:i" }}
+                                    </span>
+
+                                </div>
+
+                                <p>{{ response.message|linebreaksbr }}</p>
 
                             </div>
 
+                        {% empty %}
+
+                            <p class="no-response">
+                                هنوز پیامی برای این درخواست ثبت نشده است.
+                            </p>
+
                         {% endfor %}
+
+                    </div>
+
+                    {% if item.status != 'closed' %}
+
+                        <form method="POST"
+                              action="{% url 'send_request_message' item.id %}"
+                              class="request-message-form">
+
+                            {% csrf_token %}
+
+                            <h4>ارسال پیام جدید</h4>
+
+                            <textarea
+                                name="message"
+                                placeholder="پیام خودت رو برای کارشناس بنویس..."
+                                required
+                                rows="3"></textarea>
+
+                            <button type="submit" class="auth-submit">
+                                ارسال پیام
+                            </button>
+
+                        </form>
 
                     {% else %}
 
-                        <p>هنوز پاسخی برای این درخواست ثبت نشده است.</p>
+                        <p class="closed-message">
+                            این درخواست بسته شده است و امکان ارسال پیام جدید وجود ندارد.
+                        </p>
 
                     {% endif %}
+
                 </div>
 
             {% endfor %}
@@ -94,7 +140,17 @@
 
     {% else %}
 
-        <p>هنوز هیچ درخواست پشتیبانی ثبت نکرده‌اید.</p>
+        <div class="empty-requests">
+            <h3>هنوز درخواستی ثبت نکرده‌ای!</h3>
+
+            <p>
+                اگر با مشکلی مواجه شدی، می‌تونی از طریق دکمه زیر درخواست پشتیبانی ثبت کنی.
+            </p>
+
+            <a href="{% url 'create_support_request' %}" class="auth-submit">
+                ثبت اولین درخواست
+            </a>
+        </div>
 
     {% endif %}
 
