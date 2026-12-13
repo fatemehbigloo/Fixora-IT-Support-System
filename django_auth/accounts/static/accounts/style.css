@@ -1094,3 +1094,30 @@ main {
     }
 }
 
+
+.status-button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.status-button.deactivate {
+    background: #754044;
+    color: #ffe4e6;
+}
+
+.status-button.deactivate:hover {
+    background: #963f48;
+}
+
+.status-button.activate {
+    background: #20b8aa;
+    color: #101827;
+}
+
+.status-button.activate:hover {
+    background: #15998e;
+}

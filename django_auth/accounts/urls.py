@@ -23,5 +23,10 @@ urlpatterns = [
     path('my-requests/', views.my_requests_view, name='my_requests'),
     path('respond-to-request/<int:request_id>/',views.respond_to_request,name='respond_to_request'),
     path('manage-users/', views.manage_users_view, name='manage_users'),
+    path(
+    'toggle-user-status/<int:profile_id>/',
+    views.toggle_user_status,
+    name='toggle_user_status'
+),
     
 ]

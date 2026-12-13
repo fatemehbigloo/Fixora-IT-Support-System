@@ -19,6 +19,9 @@ from django.contrib.auth import logout
 from django.views.decorators.http import require_POST
 from .forms import SupportRequestForm, SupportResponseForm
 from django.contrib.auth.decorators import login_required
+
+
+
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username', '').strip()
@@ -551,4 +554,34 @@ def my_requests_view(request):
     })
 
 
+
+@login_required
+@require_POST
+def toggle_user_status(request, profile_id):
+
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'admin':
+        messages.error(request, 'شما اجازه انجام این عملیات را ندارید.')
+        return redirect('home')
+
+    target_profile = get_object_or_404(
+        Profile,
+        id=profile_id,
+        role__in=['user', 'support']
+    )
+
+    if target_profile.user == request.user:
+        messages.error(request, 'امکان غیرفعال کردن حساب خودتان وجود ندارد.')
+        return redirect('manage_users')
+
+    target_profile.user.is_active = not target_profile.user.is_active
+    target_profile.user.save()
+
+    if target_profile.user.is_active:
+        messages.success(request, 'حساب کاربر با موفقیت فعال شد.')
+    else:
+        messages.success(request, 'حساب کاربر با موفقیت غیرفعال شد.')
+
+    return redirect('manage_users')
 

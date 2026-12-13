@@ -31,6 +31,7 @@
                         <th>نام کاربری</th>
                         <th>ایمیل</th>
                         <th>وضعیت حساب</th>
+                        <th>عملیات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,6 +45,20 @@
                             {% else %}
                                 غیرفعال
                             {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{% url 'toggle_user_status' profile.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="status-button {% if profile.user.is_active %}deactivate{% else %}activate{% endif %}">
+                                    {% if profile.user.is_active %}
+                                        غیرفعال کردن
+                                    {% else %}
+                                        فعال کردن
+                                    {% endif %}
+                                </button>
+                            </form>
                         </td>
                     </tr>
                     {% empty %}
@@ -66,6 +81,7 @@
                         <th>نام کاربری</th>
                         <th>ایمیل</th>
                         <th>وضعیت حساب</th>
+                        <th>عملیات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -79,6 +95,20 @@
                             {% else %}
                                 غیرفعال
                             {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{% url 'toggle_user_status' profile.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="status-button {% if profile.user.is_active %}deactivate{% else %}activate{% endif %}">
+                                    {% if profile.user.is_active %}
+                                        غیرفعال کردن
+                                    {% else %}
+                                        فعال کردن
+                                    {% endif %}
+                                </button>
+                            </form>
                         </td>
                     </tr>
                     {% empty %}
