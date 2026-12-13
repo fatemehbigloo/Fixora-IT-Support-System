@@ -1,0 +1,111 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}مدیریت کاربران | Fixora{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <h1>مدیریت کاربران و کارشناسان</h1>
+    <p>از این بخش می‌تونی کاربران سامانه رو مشاهده و مدیریت کنی.</p>
+
+    <div class="management-tabs">
+        <button class="management-tab active"
+                onclick="showSection('users', this)">
+            کاربران عادی
+        </button>
+
+        <button class="management-tab"
+                onclick="showSection('experts', this)">
+            کارشناسان پشتیبانی
+        </button>
+    </div>
+
+    <div id="users" class="management-section">
+        <h2>لیست کاربران عادی</h2>
+
+        <div class="management-table-wrapper">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>نام کاربری</th>
+                        <th>ایمیل</th>
+                        <th>وضعیت حساب</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profile in regular_users %}
+                    <tr>
+                        <td>{{ profile.user.username }}</td>
+                        <td>{{ profile.user.email }}</td>
+                        <td>
+                            {% if profile.user.is_active %}
+                                فعال
+                            {% else %}
+                                غیرفعال
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">کاربری ثبت نشده است.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="experts" class="management-section" style="display: none;">
+        <h2>لیست کارشناسان پشتیبانی</h2>
+
+        <div class="management-table-wrapper">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>نام کاربری</th>
+                        <th>ایمیل</th>
+                        <th>وضعیت حساب</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profile in support_experts %}
+                    <tr>
+                        <td>{{ profile.user.username }}</td>
+                        <td>{{ profile.user.email }}</td>
+                        <td>
+                            {% if profile.user.is_active %}
+                                فعال
+                            {% else %}
+                                غیرفعال
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">کارشناسی ثبت نشده است.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showSection(sectionId, button) {
+    document.querySelectorAll('.management-section').forEach(section => {
+        section.style.display = 'none';
+    });
+
+    document.getElementById(sectionId).style.display = 'block';
+
+    document.querySelectorAll('.management-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+</script>
+{% endblock %}

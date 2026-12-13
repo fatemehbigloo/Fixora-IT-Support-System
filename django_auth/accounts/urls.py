@@ -22,5 +22,6 @@ urlpatterns = [
     path('create-request/', views.create_support_request, name='create_support_request'),
     path('my-requests/', views.my_requests_view, name='my_requests'),
     path('respond-to-request/<int:request_id>/',views.respond_to_request,name='respond_to_request'),
+    path('manage-users/', views.manage_users_view, name='manage_users'),
     
 ]

@@ -470,6 +470,31 @@ def admin_dashboard_view(request):
 
     return render(request, 'accounts/admin_dashboard.html')
 
+
+@login_required
+def manage_users_view(request):
+
+    profile = getattr(request.user, 'profile', None)
+
+    if not profile or profile.role != 'admin':
+        messages.error(request, 'شما به این بخش دسترسی ندارید.')
+        return redirect('home')
+
+    regular_users = Profile.objects.filter(
+        role='user'
+    ).select_related('user')
+
+    support_experts = Profile.objects.filter(
+        role='support'
+    ).select_related('user')
+
+    return render(request, 'accounts/manage_users.html', {
+        'regular_users': regular_users,
+        'support_experts': support_experts,
+    })
+
+
+
 @login_required
 def profile_view(request):
     return render(request, 'accounts/profile.html')

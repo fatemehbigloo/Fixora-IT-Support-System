@@ -15,7 +15,9 @@
     </p>
 
     <div class="dashboard-actions">
-        <a href="/admin/">مدیریت کاربران و کارشناسان</a>
+        <a href="{% url 'manage_users' %}">
+            مدیریت کاربران و کارشناسان
+        </a>
         <a href="{% url 'support_dashboard' %}">
         مشاهده همه درخواست‌ها
         </a>

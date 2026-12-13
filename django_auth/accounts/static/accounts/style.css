@@ -1000,3 +1000,97 @@ main {
 }
 
 
+/* بخش مدیریت کاربران و کارشناسان */
+
+.management-tabs {
+    display: flex;
+    gap: 12px;
+    margin: 30px 0;
+    padding: 8px;
+    background: #101827;
+    border: 1px solid #2b3b50;
+    border-radius: 12px;
+}
+
+.management-tab {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #A7D5CE;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.management-tab:hover {
+    background: #183B42;
+}
+
+.management-tab.active {
+    background: #20b8aa;
+    color: #101827;
+    font-weight: bold;
+}
+
+.management-section h2 {
+    color: #F1F5F9;
+    margin-bottom: 20px;
+}
+
+.management-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    text-align: right;
+}
+
+.management-table th {
+    padding: 14px;
+    color: #A7D5CE;
+    font-weight: 600;
+    background: #172334;
+}
+
+.management-table td {
+    padding: 16px 14px;
+    color: #F1F5F9;
+    background: #183B42;
+    border-top: 1px solid #397C78;
+    border-bottom: 1px solid #397C78;
+}
+
+.management-table td:first-child {
+    border-right: 1px solid #397C78;
+    border-radius: 0 10px 10px 0;
+}
+
+.management-table td:last-child {
+    border-left: 1px solid #397C78;
+    border-radius: 10px 0 0 10px;
+}
+
+.management-table tbody tr:hover td {
+    background: #20504F;
+}
+
+@media (max-width: 600px) {
+    .management-tabs {
+        flex-direction: column;
+    }
+
+    .management-tab {
+        width: 100%;
+    }
+
+    .management-table {
+        min-width: 500px;
+    }
+}
+
