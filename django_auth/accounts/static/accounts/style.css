@@ -1803,3 +1803,30 @@ body:has(.admin-dashboard) {
         grid-template-columns: 1fr;
     }
 }
+
+/* دکمه بستن درخواست پشتیبانی */
+.request-close-form {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.request-close-form .btn-danger {
+    background-color: rgba(220, 75, 75, 0.12);
+    color: #ff7777;
+    border: 1px solid rgba(220, 75, 75, 0.4);
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.request-close-form .btn-danger:hover {
+    background-color: #dc4b4b;
+    color: #ffffff;
+    border-color: #dc4b4b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 75, 75, 0.2);
+}

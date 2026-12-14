@@ -646,6 +646,29 @@ def send_request_message(request, request_id):
 
 
 @login_required
+def close_support_request(request, request_id):
+
+    if request.method != 'POST':
+        return redirect('my_requests')
+
+    support_request = get_object_or_404(
+        SupportRequest,
+        id=request_id,
+        created_by=request.user
+    )
+
+    if support_request.status == 'closed':
+        messages.info(request, 'این درخواست قبلاً بسته شده است.')
+        return redirect('my_requests')
+
+    support_request.status = 'closed'
+    support_request.save(update_fields=['status'])
+
+    messages.success(request, 'درخواست شما با موفقیت بسته شد.')
+
+    return redirect('my_requests')
+
+@login_required
 @require_POST
 def toggle_user_status(request, profile_id):
 

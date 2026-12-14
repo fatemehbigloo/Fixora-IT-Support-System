@@ -104,7 +104,7 @@
 
                     {% if item.status != 'closed' %}
 
-                        <form method="POST"
+                        <form method="post"
                               action="{% url 'send_request_message' item.id %}"
                               class="request-message-form">
 
@@ -120,6 +120,20 @@
 
                             <button type="submit" class="auth-submit">
                                 ارسال پیام
+                            </button>
+
+                        </form>
+
+                        <form method="post"
+                              action="{% url 'close_support_request' item.id %}"
+                              class="request-close-form">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-danger"
+                                    onclick="return confirm('آیا از بستن این درخواست مطمئن هستید؟')">
+                                بستن درخواست
                             </button>
 
                         </form>

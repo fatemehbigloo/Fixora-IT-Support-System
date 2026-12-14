@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import send_request_message
+from .views import send_request_message, my_requests_view,close_support_request
 
 
 
@@ -33,6 +33,11 @@ urlpatterns = [
     path(
     'send-request-message/<int:request_id>/',
     send_request_message,
-    name='send_request_message'
+    name='send_request_message'),
+
+    path(
+    'close-support-request/<int:request_id>/',
+    close_support_request,
+    name='close_support_request'
 ),
 ]
