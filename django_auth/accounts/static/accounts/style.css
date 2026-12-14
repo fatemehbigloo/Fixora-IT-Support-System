@@ -1830,3 +1830,97 @@ body:has(.admin-dashboard) {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(220, 75, 75, 0.2);
 }
+
+
+/* نوار تب اولویت درخواست‌ها */
+
+.priority-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 25px;
+    padding: 8px;
+    background-color: #172334;
+    border: 1px solid #2b3b50;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.priority-tab {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px 18px;
+    background: transparent;
+    color: #aebccc;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.priority-tab span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    margin-right: 6px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+}
+
+.priority-tab:hover {
+    background-color: rgba(32, 184, 170, 0.08);
+    color: #20b8aa;
+}
+
+.priority-tab.active {
+    background-color: rgba(32, 184, 170, 0.15);
+    color: #20b8aa;
+    border-color: rgba(32, 184, 170, 0.4);
+}
+
+/* رنگ تب فوری */
+.priority-tab[data-tab="urgent"].active {
+    color: #ff7777;
+    background-color: rgba(220, 75, 75, 0.12);
+    border-color: rgba(220, 75, 75, 0.4);
+}
+
+/* رنگ تب متوسط */
+.priority-tab[data-tab="medium"].active {
+    color: #eabf63;
+    background-color: rgba(234, 191, 99, 0.12);
+    border-color: rgba(234, 191, 99, 0.4);
+}
+
+/* رنگ تب عادی */
+.priority-tab[data-tab="normal"].active {
+    color: #20b8aa;
+    background-color: rgba(32, 184, 170, 0.12);
+    border-color: rgba(32, 184, 170, 0.4);
+}
+
+/* محتوای تب‌ها */
+
+.priority-content {
+    display: none;
+}
+
+.priority-content.active {
+    display: block;
+}
+
+/* نمایش کارت‌ها */
+
+.priority-content .requests-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+}

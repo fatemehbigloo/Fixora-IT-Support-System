@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<div class="dashboard-container">
+<div class="dashboard-container support-dashboard">
 
     <h1>پنل کارشناس پشتیبانی</h1>
 
@@ -16,125 +16,119 @@
         و به پیام‌های آن‌ها پاسخ بدی.
     </p>
 
-    <div class="dashboard-actions">
+    <hr>
 
-        <a href="{% url 'support_dashboard' %}">
-            همه درخواست‌ها
-        </a>
+    <!-- نوار تب اولویت‌ها -->
+    <div class="priority-tabs">
+
+        <button type="button" class="priority-tab active"
+                data-tab="urgent">
+            فوری
+            <span>{{ urgent_requests|length }}</span>
+        </button>
+
+        <button type="button" class="priority-tab"
+                data-tab="medium">
+            متوسط
+            <span>{{ medium_requests|length }}</span>
+        </button>
+
+        <button type="button" class="priority-tab"
+                data-tab="normal">
+            عادی
+            <span>{{ normal_requests|length }}</span>
+        </button>
 
     </div>
 
-    <hr>
+    <!-- درخواست‌های فوری -->
+    <div class="priority-content active" id="urgent">
 
-    <h2>فهرست درخواست‌های پشتیبانی</h2>
+        {% if urgent_requests %}
 
-    {% if requests %}
+            <div class="requests-list">
+                {% for item in urgent_requests %}
+                    {% include 'accounts/support_request_card.html' with item=item %}
+                {% endfor %}
+            </div>
 
-        <div class="requests-list">
+        {% else %}
 
-            {% for item in requests %}
+            <p class="no-response">درخواست فوری وجود ندارد.</p>
 
-                <div class="request-card">
+        {% endif %}
 
-                    <h3>{{ item.title }}</h3>
+    </div>
 
-                    <p>
-                        <strong>ثبت‌کننده:</strong>
-                        {{ item.created_by.username }}
-                    </p>
+    <!-- درخواست‌های متوسط -->
+    <div class="priority-content" id="medium">
 
-                    <p>
-                        <strong>دسته‌بندی:</strong>
-                        {{ item.get_category_display }}
-                    </p>
+        {% if medium_requests %}
 
-                    <p>
-                        <strong>اولویت:</strong>
-                        {{ item.get_priority_display }}
-                    </p>
+            <div class="requests-list">
+                {% for item in medium_requests %}
+                    {% include 'accounts/support_request_card.html' with item=item %}
+                {% endfor %}
+            </div>
 
-                    <p>
-                        <strong>تاریخ ثبت:</strong>
-                        {{ item.created_at|date:"Y/m/d - H:i" }}
-                    </p>
+        {% else %}
 
-                    <p>
-                        <strong>وضعیت:</strong>
-                        {{ item.get_status_display }}
-                    </p>
+            <p class="no-response">درخواست متوسط وجود ندارد.</p>
 
-                    <div class="request-description">
-                        <strong>شرح مشکل:</strong>
-                        <p>{{ item.description|linebreaksbr }}</p>
-                    </div>
+        {% endif %}
 
-                    <hr>
+    </div>
 
-                    <div class="request-responses">
+    <!-- درخواست‌های عادی -->
+    <div class="priority-content" id="normal">
 
-                        <h4>گفت‌وگو با کاربر</h4>
+        {% if normal_requests %}
 
-                        {% for response in item.responses.all %}
+            <div class="requests-list">
+                {% for item in normal_requests %}
+                    {% include 'accounts/support_request_card.html' with item=item %}
+                {% endfor %}
+            </div>
 
-                            <div class="response-card {% if response.sender_type == 'user' %}user-message{% else %}expert-message{% endif %}">
+        {% else %}
 
-                                <div class="response-header">
+            <p class="no-response">درخواست عادی وجود ندارد.</p>
 
-                                    <strong>
-                                        {% if response.sender_type == 'user' %}
-                                            کاربر: {{ response.sender.username }}
-                                        {% else %}
-                                            کارشناس: {{ response.sender.username }}
-                                        {% endif %}
-                                    </strong>
+        {% endif %}
 
-                                    <span>
-                                        {{ response.created_at|date:"Y/m/d - H:i" }}
-                                    </span>
-
-                                </div>
-
-                                <p>{{ response.message|linebreaksbr }}</p>
-
-                            </div>
-
-                        {% empty %}
-
-                            <p class="no-response">
-                                هنوز پیامی برای این درخواست ارسال نشده است.
-                            </p>
-
-                        {% endfor %}
-
-                    </div>
-
-                    {% if item.status != 'closed' %}
-
-                        <a href="{% url 'respond_to_request' item.id %}"
-                           class="auth-submit">
-                            پاسخ به کاربر
-                        </a>
-
-                    {% else %}
-
-                        <p class="closed-message">
-                            این درخواست توسط کاربر بسته شده است.
-                        </p>
-
-                    {% endif %}
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-    {% else %}
-
-        <p>هنوز هیچ درخواست پشتیبانی ثبت نشده است.</p>
-
-    {% endif %}
+    </div>
 
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const tabs = document.querySelectorAll('.priority-tab');
+    const contents = document.querySelectorAll('.priority-content');
+
+    tabs.forEach(tab => {
+
+        tab.addEventListener('click', function () {
+
+            const selectedTab = this.dataset.tab;
+
+            tabs.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            this.classList.add('active');
+
+            document.getElementById(selectedTab).classList.add('active');
+
+        });
+
+    });
+
+});
+</script>
 
 {% endblock %}
