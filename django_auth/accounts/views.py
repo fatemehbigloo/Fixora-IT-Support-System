@@ -412,6 +412,7 @@ def user_dashboard_view(request):
 
 
 
+
 @login_required
 def support_dashboard_view(request):
     profile = getattr(request.user, 'profile', None)
@@ -425,15 +426,31 @@ def support_dashboard_view(request):
         'responses__sender'
     ).order_by('-created_at')
 
-    urgent_requests = requests.filter(priority='urgent')
-    medium_requests = requests.filter(priority='medium')
-    normal_requests = requests.filter(priority='normal')
+    # درخواست‌های بررسی‌نشده
+    pending_requests = requests.filter(status='pending')
+
+    urgent_requests = pending_requests.filter(priority='urgent')
+    medium_requests = pending_requests.filter(priority='medium')
+    normal_requests = pending_requests.filter(priority='normal')
+
+    # درخواست‌های پاسخ‌داده‌شده و باز
+    answered_requests = requests.filter(status='answered')
+
+    # درخواست‌های بسته‌شده
+    closed_requests = requests.filter(status='closed')
 
     return render(request, 'accounts/support_dashboard.html', {
         'urgent_requests': urgent_requests,
         'medium_requests': medium_requests,
         'normal_requests': normal_requests,
+        'answered_requests': answered_requests,
+        'closed_requests': closed_requests,
+        'pending_count': pending_requests.count(),
     })
+
+
+
+
 
 
 @login_required

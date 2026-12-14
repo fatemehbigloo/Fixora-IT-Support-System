@@ -18,81 +18,153 @@
 
     <hr>
 
-    <!-- نوار تب اولویت‌ها -->
-    <div class="priority-tabs">
+    <!-- نوار اصلی -->
+    <div class="main-request-tabs">
 
-        <button type="button" class="priority-tab active"
-                data-tab="urgent">
-            فوری
-            <span>{{ urgent_requests|length }}</span>
+        <button type="button" class="main-request-tab"
+                data-main-tab="closed">
+            درخواست‌های بسته‌شده
+            <span>{{ closed_requests|length }}</span>
         </button>
 
-        <button type="button" class="priority-tab"
-                data-tab="medium">
-            متوسط
-            <span>{{ medium_requests|length }}</span>
+        <button type="button" class="main-request-tab active"
+                data-main-tab="pending">
+            درخواست‌های بررسی‌نشده
+            <span>{{ pending_count }}</span>
         </button>
 
-        <button type="button" class="priority-tab"
-                data-tab="normal">
-            عادی
-            <span>{{ normal_requests|length }}</span>
+        <button type="button" class="main-request-tab"
+                data-main-tab="answered">
+            پاسخ‌داده‌شده و باز
+            <span>{{ answered_requests|length }}</span>
         </button>
 
     </div>
 
-    <!-- درخواست‌های فوری -->
-    <div class="priority-content active" id="urgent">
+    <!-- بخش درخواست‌های بسته‌شده -->
+    <div class="main-request-content" id="closed">
 
-        {% if urgent_requests %}
+        {% if closed_requests %}
 
             <div class="requests-list">
-                {% for item in urgent_requests %}
+
+                {% for item in closed_requests %}
                     {% include 'accounts/support_request_card.html' with item=item %}
                 {% endfor %}
+
             </div>
 
         {% else %}
 
-            <p class="no-response">درخواست فوری وجود ندارد.</p>
+            <p class="no-response">درخواست بسته‌شده‌ای وجود ندارد.</p>
 
         {% endif %}
 
     </div>
 
-    <!-- درخواست‌های متوسط -->
-    <div class="priority-content" id="medium">
+    <!-- بخش درخواست‌های بررسی‌نشده -->
+    <div class="main-request-content active" id="pending">
 
-        {% if medium_requests %}
+        <!-- زیرنوار اولویت‌ها -->
+        <div class="priority-tabs">
 
-            <div class="requests-list">
-                {% for item in medium_requests %}
-                    {% include 'accounts/support_request_card.html' with item=item %}
-                {% endfor %}
-            </div>
+            <button type="button" class="priority-tab active"
+                    data-priority-tab="urgent">
+                فوری
+                <span>{{ urgent_requests|length }}</span>
+            </button>
 
-        {% else %}
+            <button type="button" class="priority-tab"
+                    data-priority-tab="medium">
+                متوسط
+                <span>{{ medium_requests|length }}</span>
+            </button>
 
-            <p class="no-response">درخواست متوسط وجود ندارد.</p>
+            <button type="button" class="priority-tab"
+                    data-priority-tab="normal">
+                عادی
+                <span>{{ normal_requests|length }}</span>
+            </button>
 
-        {% endif %}
+        </div>
+
+        <!-- فوری -->
+        <div class="priority-content active" id="urgent">
+
+            {% if urgent_requests %}
+
+                <div class="requests-list">
+                    {% for item in urgent_requests %}
+                        {% include 'accounts/support_request_card.html' with item=item %}
+                    {% endfor %}
+                </div>
+
+            {% else %}
+
+                <p class="no-response">درخواست فوری وجود ندارد.</p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- متوسط -->
+        <div class="priority-content" id="medium">
+
+            {% if medium_requests %}
+
+                <div class="requests-list">
+                    {% for item in medium_requests %}
+                        {% include 'accounts/support_request_card.html' with item=item %}
+                    {% endfor %}
+                </div>
+
+            {% else %}
+
+                <p class="no-response">درخواست متوسط وجود ندارد.</p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- عادی -->
+        <div class="priority-content" id="normal">
+
+            {% if normal_requests %}
+
+                <div class="requests-list">
+                    {% for item in normal_requests %}
+                        {% include 'accounts/support_request_card.html' with item=item %}
+                    {% endfor %}
+                </div>
+
+            {% else %}
+
+                <p class="no-response">درخواست عادی وجود ندارد.</p>
+
+            {% endif %}
+
+        </div>
 
     </div>
 
-    <!-- درخواست‌های عادی -->
-    <div class="priority-content" id="normal">
+    <!-- بخش درخواست‌های پاسخ‌داده‌شده -->
+    <div class="main-request-content" id="answered">
 
-        {% if normal_requests %}
+        {% if answered_requests %}
 
             <div class="requests-list">
-                {% for item in normal_requests %}
+
+                {% for item in answered_requests %}
                     {% include 'accounts/support_request_card.html' with item=item %}
                 {% endfor %}
+
             </div>
 
         {% else %}
 
-            <p class="no-response">درخواست عادی وجود ندارد.</p>
+            <p class="no-response">
+                هنوز درخواست پاسخ‌داده‌شده و بازی وجود ندارد.
+            </p>
 
         {% endif %}
 
@@ -103,29 +175,40 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-    const tabs = document.querySelectorAll('.priority-tab');
-    const contents = document.querySelectorAll('.priority-content');
+    // تب‌های اصلی
+    const mainTabs = document.querySelectorAll('.main-request-tab');
+    const mainContents = document.querySelectorAll('.main-request-content');
 
-    tabs.forEach(tab => {
-
+    mainTabs.forEach(tab => {
         tab.addEventListener('click', function () {
 
-            const selectedTab = this.dataset.tab;
+            const selected = this.dataset.mainTab;
 
-            tabs.forEach(item => {
-                item.classList.remove('active');
-            });
-
-            contents.forEach(content => {
-                content.classList.remove('active');
-            });
+            mainTabs.forEach(item => item.classList.remove('active'));
+            mainContents.forEach(item => item.classList.remove('active'));
 
             this.classList.add('active');
-
-            document.getElementById(selectedTab).classList.add('active');
+            document.getElementById(selected).classList.add('active');
 
         });
+    });
 
+    // زیرتب‌های اولویت
+    const priorityTabs = document.querySelectorAll('.priority-tab');
+    const priorityContents = document.querySelectorAll('.priority-content');
+
+    priorityTabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+
+            const selected = this.dataset.priorityTab;
+
+            priorityTabs.forEach(item => item.classList.remove('active'));
+            priorityContents.forEach(item => item.classList.remove('active'));
+
+            this.classList.add('active');
+            document.getElementById(selected).classList.add('active');
+
+        });
     });
 
 });
